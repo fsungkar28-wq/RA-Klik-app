@@ -514,6 +514,8 @@
   
     .header { background: radial-gradient(1.5px 1.5px at 18% 28%,#fff,transparent 100%), radial-gradient(1px 1px at 46% 70%,#cfd8ff,transparent 100%), radial-gradient(1.5px 1.5px at 72% 22%,#fff,transparent 100%), radial-gradient(1px 1px at 88% 64%,#fff,transparent 100%), radial-gradient(ellipse at 80% 0%,rgba(139,92,246,.6),transparent 60%), linear-gradient(135deg,#070B2E 0%,#1B2178 55%,#3D5AFE 100%); box-shadow: 0 6px 16px rgba(27,33,120,.3); }
   </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070B2E">
 </head>
 <body>
 
@@ -2691,5 +2693,6 @@ Terima kasih atas perhatian dan kerja samanya. 🙏`
     renderNotes();
   </script>
   <script src="laporan.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
