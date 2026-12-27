@@ -1,0 +1,62 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cek file project
+        run: ls -R www resources scripts && ls
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies
+        run: |
+          npm install
+          pip install pillow
+
+      - name: Siapkan Android
+        run: |
+          npx cap add android
+          python3 scripts/make_android.py
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon \
+            -PappVersionCode=$((100 + ${{ github.run_number }})) \
+            -PappVersionName=1.0.$((100 + ${{ github.run_number }}))
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk Rach-Klik.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rach-Klik-apk
+          path: Rach-Klik.apk
+
+      - name: Publish ke Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Rach-Klik v1.0.${{ github.run_number }}
+          files: Rach-Klik.apk
+          make_latest: true

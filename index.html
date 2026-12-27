@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070B2E" />
+  <title>Rach-Klik</title>
+  <link rel="icon" type="image/png" href="asset/icon.png" />
+  <link rel="apple-touch-icon" href="asset/icon.png" />
+  <link rel="stylesheet" href="leaflet.css" />
+  <style>
+    :root {
+      --tsel-red: #3D5AFE;
+      --tsel-dark-red: #2A2FA8;
+      --tsel-navy: #070B2E;
+      --tsel-blue: #0050AE;
+      --bg-gray: #F4F6F9;
+      --card-bg: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --success: #16A34A;
+      --wa-green: #25D366;
+      --tg-blue: #0088CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-gray);
+      color: var(--text-main);
+      padding-bottom: 85px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--tsel-red) 0%, var(--tsel-dark-red) 65%, var(--tsel-navy) 100%);
+      color: white;
+      padding: 16px 18px 22px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 15px rgba(61, 90, 254, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 46px;
+      height: 46px;
+      background: white;
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .header-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .header-title p {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .badge-sto {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--tsel-navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    label span.opt {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #FAFAFA;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--tsel-red);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(61, 90, 254, 0.1);
+    }
+
+    .type-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .type-btn {
+      padding: 11px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      background: #F8FAFC;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .type-btn.active {
+      border-color: var(--tsel-red);
+      background: #EEF1FF;
+      color: var(--tsel-red);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s, opacity 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--tsel-red), var(--tsel-dark-red));
+      color: white;
+      box-shadow: 0 4px 12px rgba(61, 90, 254, 0.25);
+    }
+
+    .btn-wa {
+      background: var(--wa-green);
+      color: white;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-tg {
+      background: var(--tg-blue);
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 136, 204, 0.25);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--tsel-navy);
+      color: var(--tsel-navy);
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      width: auto;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .preview-box {
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: #1E293B;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    .logic-preview {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12.5px;
+      background: #0F172A;
+      color: #38BDF8;
+      border: none;
+    }
+
+    .status-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: #F1F5F9;
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .chip:active {
+      background: var(--tsel-navy);
+      color: white;
+    }
+
+    .note-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #FFFFFF;
+      gap: 8px;
+    }
+
+    .note-inet {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--tsel-navy);
+    }
+
+    .note-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #FEF2F2;
+      color: var(--tsel-red);
+    }
+
+    .badge-status.done {
+      background: #DCFCE7;
+      color: var(--success);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-color);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--tsel-red);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--tsel-navy);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* ===== TAB PELANGGAN ===== */
+    .cust-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .cust-stat { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 4px; text-align: center; }
+    .cust-stat strong { display: block; font-size: 18px; color: var(--tsel-navy); }
+    .cust-stat span { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+    .cust-item { border-left: 4px solid #94A3B8; }
+    .cust-item.Y { border-left-color: var(--success); }
+    .cust-item.N { border-left-color: #F59E0B; }
+    .cust-item.Selesai { border-left-color: var(--tsel-blue); }
+    .cust-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cust-no { font-weight: 700; font-size: 14px; color: var(--tsel-navy); }
+    .cust-meta { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; word-break: break-word; }
+    .cust-badge { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #E2E8F0; color: #475569; white-space: nowrap; }
+    .cust-badge.Y { background: #DCFCE7; color: #166534; }
+    .cust-badge.N { background: #FEF3C7; color: #92400E; }
+    .cust-badge.Selesai { background: #DBEAFE; color: #1E40AF; }
+    .cust-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+    .cust-actions select { width: auto; padding: 7px 8px; font-size: 12px; border-radius: 8px; }
+    .btn-danger-soft { background: #FEE2E2; color: #DC2626; }
+    .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .btn-row .btn { padding: 10px 6px; font-size: 12px; }
+    .hint { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 500; align-items: flex-end; justify-content: center; }
+    .modal-backdrop.show { display: flex; }
+    .modal-sheet { background: #fff; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+    #tpl-text { font-size: 13px; line-height: 1.5; min-height: 230px; }
+    .sync-hint { font-size: 11.5px; color: var(--success); font-weight: 600; margin: -4px 0 10px; display: none; }
+    .sync-btn { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.18); font-size: 16px; line-height: 1; cursor: pointer; padding: 0; }
+    .sync-btn::after { content: ''; position: absolute; right: -1px; top: -1px; width: 10px; height: 10px; border-radius: 50%; background: #94A3B8; border: 2px solid #fff; }
+    .sync-btn.ok::after { background: #22C55E; }
+    .sync-btn.busy::after { background: #F59E0B; }
+    .sync-btn.err::after { background: #EF4444; }
+    .sync-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-color); font-size: 13px; }
+    .sync-row span { color: var(--text-muted); }
+    @media (min-width: 900px) {
+      .container { max-width: 760px; }
+      .bottom-nav { left: 50%; right: auto; width: 760px; transform: translateX(-50%); border-radius: 16px 16px 0 0; border: 1px solid var(--border-color); border-bottom: none; }
+      .modal-backdrop { align-items: center; }
+      .modal-sheet { border-radius: 20px; max-width: 600px; }
+    }
+    .photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .photo-slot { aspect-ratio: 4/3; border: 1.5px dashed #CBD5E1; border-radius: 10px; background: #F8FAFC; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; color: var(--text-muted); cursor: pointer; overflow: hidden; }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+    #foto-view { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 600; align-items: center; justify-content: center; }
+    #foto-view.show { display: flex; }
+    /* ===== Tema Telkomsel ===== */
+    :root { --tsel-red: #3D5AFE; --tsel-dark-red: #2A2FA8; --tsel-navy: #0A0E33; --tsel-blue: #1D6FE8; --bg-gray: #F2F4F9; --border-color: #E3E8F0; --text-muted: #617089; --wa-green: #16A34A; --success: #16A34A; --tg-blue: #229ED9; }
+    body { background: var(--bg-gray); font-size: 14px; }
+    .header { background: linear-gradient(135deg, #4C63F2 0%, #3240B8 55%, #151A55 100%); border-radius: 0 0 22px 22px; box-shadow: 0 6px 16px rgba(35, 40, 140, .22); border-bottom: 0; padding: 14px 16px 20px; }
+    .logo-box { width: 42px; height: 42px; border-radius: 12px; padding: 0; background: transparent; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); overflow: hidden; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .header-title h1 { font-size: 15.5px; font-weight: 700; }
+    .header-title p { font-size: 11px; opacity: .92; }
+    .badge-sto { background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .5); border-radius: 20px; padding: 4px 10px; font-weight: 700; white-space: nowrap; }
+    .sync-btn { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .5); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .container { padding: 14px 12px; }
+    .card { background: #fff; border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 2px 10px rgba(15, 35, 80, .06); padding: 14px; }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--tsel-navy); border-bottom: 0; padding-bottom: 0; margin-bottom: 12px; gap: 8px; }
+    .card-title > span:first-child { display: flex; align-items: center; gap: 8px; }
+    .card-title > span:first-child::before { content: ''; width: 4px; height: 16px; border-radius: 2px; background: var(--tsel-red); flex-shrink: 0; }
+    .cust-stats .cust-stat { border: 0; border-radius: 14px; padding: 12px 4px; }
+    .cust-stats .cust-stat span { color: #4B5A74; }
+    .cust-stats .cust-stat:nth-child(1) { background: #E7F0FF; } .cust-stats .cust-stat:nth-child(1) strong { color: #1D5FD0 !important; }
+    .cust-stats .cust-stat:nth-child(2) { background: #FFF2DC; } .cust-stats .cust-stat:nth-child(2) strong { color: #C26A00 !important; }
+    .cust-stats .cust-stat:nth-child(3) { background: #DFF5E8; } .cust-stats .cust-stat:nth-child(3) strong { color: #15803D !important; }
+    .cust-stats .cust-stat:nth-child(4) { background: #EEE7FF; } .cust-stats .cust-stat:nth-child(4) strong { color: #6D3FD1 !important; }
+    input, select, textarea { background: #F8FAFD; border: 1px solid #D5DCE8; border-radius: 12px; }
+    input:focus, select:focus, textarea:focus { background: #fff; border-color: var(--tsel-red); box-shadow: 0 0 0 3px rgba(61, 90, 254, .12); }
+    .btn { border-radius: 12px; font-size: 13.5px; font-weight: 700; box-shadow: none; white-space: nowrap; }
+    .btn-primary { background: linear-gradient(135deg, #4C63F2, #2B2F9E); }
+    .btn-wa { background: #16A34A; } .btn-tg { background: var(--tg-blue); }
+    .btn-outline { background: #fff; border: 1.5px solid var(--tsel-red); color: var(--tsel-red); }
+    .btn-sm { border-radius: 10px; }
+    .chip { border-radius: 20px; background: #EEF1FF; border: 1px solid #CBD3FF; color: #2A2FA8; font-weight: 600; }
+    .preview-box { border-radius: 12px; background: #F8FAFD; border: 1px solid var(--border-color); }
+    #wa-preview { max-height: 112px; overflow-y: auto; }
+    .bottom-nav { background: #fff; border-top: 0; box-shadow: 0 -4px 16px rgba(15, 35, 80, .1); border-radius: 18px 18px 0 0; }
+    .nav-item { color: #7C8AA3; gap: 2px; }
+    .nav-icon { display: flex; padding: 4px 16px; border-radius: 14px; }
+    .nav-item.active { color: var(--tsel-red); box-shadow: none; }
+    .nav-item.active .nav-icon { background: #E6EAFF; }
+    .nav-item[data-tab="wa"] .nav-icon { color: var(--tsel-red); }
+    .cust-badge, .toast { border-radius: 8px; }
+    .modal-sheet { border-radius: 18px 18px 0 0; }
+    .photo-slot { border-radius: 10px; }
+    .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .seg { padding: 9px 4px; border: 1.5px solid #D5DCE8; border-radius: 10px; background: #fff; font-weight: 700; font-size: 13px; color: #617089; cursor: pointer; }
+    .seg.on { border-color: var(--tsel-red); background: #EEF1FF; color: var(--tsel-red); }
+    .prog-h { font-weight: 700; color: var(--tsel-navy); margin: 10px 0 6px; font-size: 13px; }
+    .prog-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 6px; font-size: 13px; background: #FAFBFE; word-break: break-word; }
+    #dis-map, #cust-map { height: 320px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); }
+    .pin { width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--tsel-red); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
+    #foto-stage { position: absolute; inset: 0; touch-action: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    #foto-view img { max-width: 100%; max-height: 100%; transform-origin: center; user-select: none; -webkit-user-drag: none; }
+    .fv-bar { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; }
+    .fv-bar button { background: rgba(255, 255, 255, .16); color: #fff; border: 1px solid rgba(255, 255, 255, .4); border-radius: 10px; padding: 9px 16px; font-size: 14px; font-weight: 600; }
+    @media (max-width: 360px) { .cust-stat strong { font-size: 16px; } .nav-icon { padding: 4px 10px; } }
+    .lg-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .lg-photos .photo-slot { position: relative; min-height: 110px; }
+    .ph-tag { position: absolute; left: 6px; bottom: 6px; background: rgba(0,26,65,.85); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
+    .gd-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #E5E7EB; font-size: 13px; }
+    .gd-row input[type=checkbox] { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+    .rk-stats { grid-template-columns: repeat(4, 1fr); }
+    .bottom-nav { grid-template-columns: repeat(5, 1fr) !important; }
+    .nav-item { min-width: 0; }
+  
+    .header { background: radial-gradient(1.5px 1.5px at 18% 28%,#fff,transparent 100%), radial-gradient(1px 1px at 46% 70%,#cfd8ff,transparent 100%), radial-gradient(1.5px 1.5px at 72% 22%,#fff,transparent 100%), radial-gradient(1px 1px at 88% 64%,#fff,transparent 100%), radial-gradient(ellipse at 80% 0%,rgba(139,92,246,.6),transparent 60%), linear-gradient(135deg,#070B2E 0%,#1B2178 55%,#3D5AFE 100%); box-shadow: 0 6px 16px rgba(27,33,120,.3); }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="brand-area" onclick="goTab('wa')" style="cursor:pointer" title="Kembali ke Dashboard">
+        <div class="logo-box">
+          <img src="asset/icon.png" alt="Logo" />
+        </div>
+        <div class="header-title">
+          <h1>Abdilah • Teknisi IndiHome</h1>
+          <p>Auto-Generate WA & Laporan Logic</p>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="sync-btn off" id="tg-btn" title="Telegram" onclick="openTgModal()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2.5L11 20l3-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg></button>
+        <button type="button" class="sync-btn off" id="sync-btn" title="Sinkronisasi" onclick="openSyncModal()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18.4 10 4 4 0 0 1 17.5 18z"/></svg></button>
+        <span class="badge-sto">STO TEG</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast">Tersalin ke clipboard!</div>
+
+  <main class="container">
+    <!-- TAB 1: WHATSAPP GENERATOR -->
+    <section id="tab-wa" class="tab-section active">
+      <div class="cust-stats">
+        <div class="cust-stat"><strong id="dash-total">0</strong><span>Total</span></div>
+        <div class="cust-stat"><strong id="dash-belum">0</strong><span>Belum</span></div>
+        <div class="cust-stat"><strong id="dash-y" style="color:var(--success)">0</strong><span>Bersedia</span></div>
+        <div class="cust-stat"><strong id="dash-selesai" style="color:var(--tsel-blue)">0</strong><span>Selesai</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Input Cepat Pelanggan</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetWaForm()">Reset Form</button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>No. Inet / ID Pelanggan *</label>
+            <input type="text" id="wa-inet" list="cust-datalist" autocomplete="off" placeholder="Contoh: 141212103070" oninput="onWaInetInput(); dashAutoSave()" />
+            <datalist id="cust-datalist"></datalist>
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp <span class="opt">(08 / 628)</span></label>
+            <input type="tel" id="wa-phone" placeholder="0812xxxx" oninput="generateWaPreview(); dashAutoSave()" />
+          </div>
+        </div>
+
+        <div class="sync-hint" id="wa-sync-hint"></div>
+
+        <div class="form-group">
+          <label>Nama Pelanggan <span class="opt">(opsional)</span></label>
+          <input type="text" id="wa-name" placeholder="Contoh: Yeni Inka" oninput="generateWaPreview(); dashAutoSave()" />
+        </div>
+        <input type="hidden" id="wa-address" />
+
+        <button type="button" class="btn btn-wa" onclick="openWhatsApp()">Kirim via WA</button>
+      </div>
+
+      <div class="card">
+        <label>Simpan Cepat ke Catatan &amp; Kirim ke Form /logic:</label>
+        <div class="status-chips">
+          <button type="button" class="chip" onclick="quickSaveNote('Belum respon')">Belum respon</button>
+          <button type="button" class="chip" onclick="quickSaveNote('Tidak ada WA')">Tidak ada WA</button>
+          <button type="button" class="chip" onclick="quickSaveNote('Tidak ada nomor telfon')">Tidak ada nomor</button>
+          <button type="button" class="chip" onclick="quickSaveNote('Sudah di ganti')">Sudah diganti</button>
+          <button type="button" class="chip" onclick="transferToLogic()">Isi Laporan /logic</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2. Hasil Pesan WhatsApp</span>
+          <span style="display:flex; align-items:center; gap:8px;"><span id="time-greeting-badge" style="font-size:11px; color:var(--tsel-red); font-weight:700;">Waktu Otomatis</span><button type="button" class="btn btn-outline btn-sm" onclick="openTplEditor(currentJobType)">Edit Template</button></span>
+        </div>
+        <div class="preview-box" id="wa-preview">Silakan isi data di atas untuk melihat hasil pesan...</div>
+        <button type="button" class="btn btn-outline" style="margin-top:10px;" onclick="copyWaText()">Salin Teks</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: TELEGRAM LOGIC -->
+    <section id="tab-logic" class="tab-section">
+      <datalist id="all-ids"></datalist>
+      <div class="card">
+        <div class="card-title">
+          <span>Format Laporan Telegram (/logic)</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetLogicForm()">Reset</button>
+        </div>
+        <input type="hidden" id="lg-action" value="CONFIG ULANG" /><input type="hidden" id="lg-sto" value="TEG" /><input type="hidden" id="lg-sclama" value="" /><input type="hidden" id="lg-scbaru" value="" /><input type="hidden" id="lg-stbid" value="-" /><input type="hidden" id="lg-voice1" value="" /><input type="hidden" id="lg-voice2" value="" /><input type="hidden" id="lg-odpbaru" value="" /><input type="hidden" id="lg-bc" value="" /><input type="hidden" id="lg-port" value="" />
+        <div class="form-row">
+          <div class="form-group"><label>NO INET</label><input type="text" id="lg-inet" list="all-ids" placeholder="142212115044" oninput="lgInetInput()" /></div>
+          <div class="form-group"><label>A/N (Atas Nama)</label><input type="text" id="lg-an" placeholder="Nama Pelanggan" oninput="generateLogicPreview()" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>IN / MANUAL</label><input type="text" id="lg-inmanual" value="-" oninput="generateLogicPreview()" /></div>
+          <div class="form-group"><label>ODP LAMA</label><input type="text" id="lg-odplama" placeholder="ODP-TEG-FBT/008" oninput="generateLogicPreview()" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>SN LAMA</label><div style="display:flex; gap:6px;"><input type="text" id="lg-snlama" placeholder="FHTT946B05D8" oninput="generateLogicPreview()" /><button type="button" class="btn btn-outline btn-sm" style="height:auto" onclick="openScan('lg-snlama')">Scan</button></div></div>
+          <div class="form-group"><label>SN BARU</label><div style="display:flex; gap:6px;"><input type="text" id="lg-snbaru" placeholder="FHTTC2F07D03" oninput="generateLogicPreview()" /><button type="button" class="btn btn-outline btn-sm" style="height:auto" onclick="openScan('lg-snbaru')">Scan</button></div></div>
+        </div>
+        <div class="form-group"><label>TROUBLE / GGN</label><input type="text" id="lg-trouble" value="replace ONT premium sekalian buka LAN 123" oninput="generateLogicPreview()" /></div>
+        <label>Foto bukti replace</label>
+        <div class="lg-photos">
+          <div class="photo-slot" id="lg-ph-snlama" onclick="lgFoto('snlama')"></div>
+          <div class="photo-slot" id="lg-ph-snbaru" onclick="lgFoto('snbaru')"></div>
+          <div class="photo-slot" id="lg-ph-ontlama" onclick="lgFoto('ontlama')"></div>
+          <div class="photo-slot" id="lg-ph-ontbaru" onclick="lgFoto('ontbaru')"></div>
+        </div>
+        <input type="file" id="lg-file" accept="image/*" style="display:none" onchange="lgFotoPicked(event)" />
+        <label style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><input type="checkbox" id="lg-done" checked style="width:auto; margin:0;" /> Tandai berhasil replace (close WO)</label>
+        <div class="btn-grid" style="margin-bottom:0;">
+          <button type="button" class="btn btn-outline" onclick="lgSimpan()">Simpan</button>
+          <button type="button" class="btn btn-tg" onclick="logicKirim()">Kirim Telegram + Foto</button>
+        </div>
+        <details style="margin-top:10px;"><summary style="font-size:12.5px; font-weight:600; cursor:pointer;">Lihat format laporan</summary>
+          <div class="preview-box logic-preview" id="logic-preview"></div>
+          <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="copyLogicText()">Salin Format /logic</button>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Input Progres Harian</span></div>
+        <div class="form-group"><label>Tanggal Laporan</label><input type="date" id="prog-tgl" onchange="progRender()" /></div>
+        <div class="form-group"><label>No. Inet / ID Pelanggan *</label><input type="text" id="prog-inet" list="all-ids" placeholder="Contoh: 142212117231" oninput="progInetInput()" /></div>
+        <label>Kategori</label>
+        <div class="seg-group" id="prog-kat">
+          <button type="button" class="seg" data-k="Kendala" onclick="progSetKat('Kendala')">Kendala</button>
+          <button type="button" class="seg" data-k="Dismantle" onclick="progSetKat('Dismantle')">Dismantle</button>
+          <button type="button" class="seg" data-k="Replace" onclick="progSetKat('Replace')">Replace</button>
+        </div>
+        <div class="form-group"><label>Keterangan / Status *</label><input type="text" id="prog-ket" placeholder="Pilih tombol preset di bawah atau ketik manual..." /></div>
+        <div class="status-chips" id="prog-presets" style="margin:0 0 12px;"></div>
+        <button type="button" class="btn btn-primary" onclick="progAdd()">+ Tambah ke Laporan</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Rekap Laporan</span><span class="opt" id="rk-periode"></span></div>
+        <div class="seg-group" id="rk-mode">
+          <button type="button" class="seg" data-m="hari" onclick="rkSetMode('hari')">Harian</button>
+          <button type="button" class="seg" data-m="minggu" onclick="rkSetMode('minggu')">Mingguan</button>
+          <button type="button" class="seg" data-m="rentang" onclick="rkSetMode('rentang')">Pilih Tanggal</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label id="rk-dari-label">Tanggal</label><input type="date" id="rk-dari" onchange="progRender()" /></div>
+          <div class="form-group" id="rk-sampai-box"><label>Sampai tanggal</label><input type="date" id="rk-sampai" onchange="progRender()" /></div>
+        </div>
+        <div class="cust-stats rk-stats">
+          <div class="cust-stat"><strong id="rk-n-ok" style="color:var(--success)">0</strong><span>Berhasil</span></div>
+          <div class="cust-stat"><strong id="rk-n-jadwal" style="color:var(--tsel-blue)">0</strong><span>Progres</span></div>
+          <div class="cust-stat"><strong id="rk-n-kendala" style="color:var(--tsel-red)">0</strong><span>Kendala</span></div>
+          <div class="cust-stat"><strong id="rk-n-dis">0</strong><span>Dismantle</span></div>
+        </div>
+        <div id="prog-list"></div>
+        <div class="btn-grid">
+          <button type="button" class="btn btn-outline" onclick="progSalin()">Salin</button>
+          <button type="button" class="btn btn-tg" onclick="progKirim()">Kirim Telegram</button>
+        </div>
+        <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="rkCSV()">Simpan CSV</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATA PELANGGAN -->
+    <section id="tab-cust" class="tab-section">
+      <div class="cust-stats">
+        <div class="cust-stat"><strong id="cust-stat-total">0</strong><span>Total</span></div>
+        <div class="cust-stat"><strong id="cust-stat-belum">0</strong><span>Belum</span></div>
+        <div class="cust-stat"><strong id="cust-stat-y" style="color:var(--success)">0</strong><span>Setuju [Y]</span></div>
+        <div class="cust-stat"><strong id="cust-stat-selesai" style="color:var(--tsel-blue)">0</strong><span>Selesai</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Peta Pelanggan Bersedia <span class="opt" id="cust-map-count"></span></span>
+          <button type="button" class="btn btn-outline btn-sm" id="cust-map-toggle" onclick="custMap.toggle()">Tampilkan</button>
+        </div>
+        <div id="cust-map" style="display:none;"></div>
+        <p class="hint">Titik muncul untuk pelanggan berstatus Bersedia yang kolom lokasinya berisi koordinat <b>lat, lng</b> (contoh <b>-6.8694, 109.1402</b>) atau link Google Maps panjang. Alamat jalan dan link pendek (maps.app.goo.gl) tidak bisa dijadikan titik, tapi tombol Rute tetap membukanya.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Template &amp; Data CSV</span></div>
+        <div class="form-group">
+          <label>Template pesan untuk tombol "Kirim WA"</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="cust-tpl" style="flex:1" onchange="saveCustTpl()"></select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openTplEditor($('cust-tpl').value)">Edit</button>
+          </div>
+        </div>
+        <div class="btn-row" style="grid-template-columns: repeat(2, 1fr);">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('cust-csv').click()">Import / Pulihkan</button>
+          <button type="button" class="btn btn-outline" onclick="custExportCSV()">Export CSV</button>
+          <button type="button" class="btn btn-outline" onclick="custBackup()">Backup (JSON)</button>
+          <button type="button" class="btn btn-outline" onclick="custTemplateCSV()">Contoh Format CSV</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <select id="cust-purge" style="flex:1">
+            <option value="nowa">Hapus: tanpa nomor WA</option>
+            <option value="nocontact">Hapus: catatan Tidak ada WA / nomor</option>
+            <option value="belum">Hapus: belum dihubungi</option>
+            <option value="selesai">Hapus: status Selesai</option>
+            <option value="all">Hapus: SEMUA data</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-danger-soft" onclick="custPurge()">Hapus</button>
+        </div>
+        <input type="file" id="cust-csv" accept=".csv,text/csv,text/plain" style="display:none" onchange="custImportFile(event)" />
+        <p class="hint">Import menerima file CSV (format lama maupun baru) dan file Backup JSON. Data yang sudah ada tidak ditimpa, hanya kolom kosong yang dilengkapi. Foto dismantle dipulihkan lewat sinkronisasi.</p>
+      </div>
+
+      <div class="card">
+        <div class="form-row">
+          <input type="text" id="cust-search" placeholder="Cari layanan / nama / WA" oninput="renderCust()" />
+          <select id="cust-filter" onchange="renderCust()">
+            <option value="ALL">Semua Status</option>
+            <option value="Belum">Belum Dihubungi</option>
+            <option value="Y">Bersedia [Y]</option>
+            <option value="N">Reschedule [N]</option>
+            <option value="Selesai">Selesai</option>
+            <optgroup label="Catatan">
+              <option value="C:*">Ada catatan</option>
+              <option value="C:belum respon">Belum respon</option>
+              <option value="C:tidak ada wa">Tidak ada WA</option>
+              <option value="C:tidak ada nomor">Tidak ada nomor</option>
+              <option value="C:sudah">Sudah diganti</option>
+            </optgroup>
+          </select>
+        </div>
+        <div style="margin-top:8px;"><label>Tanggal update <span class="opt">(kosongkan = semua)</span></label><input type="date" id="cust-date" onchange="renderCust()" /></div>
+      </div>
+
+      <div id="cust-list"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Catatan Lapangan (<span id="note-count">0</span>)</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyAllNotes()">Salin Semua</button>
+        </div>
+        <div class="form-group">
+          <input type="text" id="search-note" placeholder="Cari nomor inet atau status..." oninput="renderNotes()" />
+        </div>
+        <div id="notes-list"></div>
+      </div>
+    </section>
+    <!-- TAB 5: DISMANTLE -->
+    <section id="tab-dis" class="tab-section">
+      <div class="card">
+        <div class="card-title"><span id="dis-form-title">Input Data Dismantle</span><button type="button" class="btn btn-outline btn-sm" onclick="disFormReset()">Reset</button></div>
+        <div class="form-row">
+          <div class="form-group"><label>ID Pelanggan *</label><input type="text" id="dis-in-id" inputmode="numeric" placeholder="141212111698" /></div>
+          <div class="form-group"><label>No. Telepon</label><input type="tel" id="dis-in-wa" placeholder="0812xxxx / 62812xxxx" /></div>
+        </div>
+        <div class="form-group"><label>Nama</label><input type="text" id="dis-in-nama" placeholder="Contoh: Yeni Inka" /></div>
+        <div class="form-group"><label>Alamat Lengkap</label><textarea id="dis-in-alamat" rows="2" placeholder="Contoh: Jl Prof Soepomo No 1"></textarea></div>
+        <div class="form-group"><label>Koordinat Maps <span class="opt">(lat, lng atau link Google Maps)</span></label><input type="text" id="dis-in-koor" placeholder="-6.899943, 109.187407" /></div>
+        <label>Foto Pemasangan (hasil Teksini)</label>
+        <div class="photo-row" style="margin:0 0 12px;">
+          <div class="photo-slot" id="dis-in-ph1" onclick="pickNewFoto(1)"></div>
+          <div class="photo-slot" id="dis-in-ph2" onclick="pickNewFoto(2)"></div>
+        </div>
+        <input type="file" id="dis-new-file" accept="image/*" style="display:none" onchange="newFotoPicked(event)" />
+        <button type="button" class="btn btn-primary" id="dis-save-btn" onclick="saveDisForm()">Simpan Data Dismantle</button>
+        <details style="margin-top:12px;"><summary style="font-size:12.5px; font-weight:600; cursor:pointer;">Atau tempel data mentah</summary>
+          <textarea id="dis-raw" rows="5" style="margin-top:8px;" placeholder="141212111698 Yeni Inka&#10;6282225907644&#10;Jl Prof Soepomo No 1&#10;-6.899943216032479, 109.18740749359131"></textarea>
+          <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="addDismantle()">Simpan dari Data Mentah</button>
+        </details>
+      </div>
+      <div class="card">
+        <div class="form-row">
+          <input type="text" id="dis-search" placeholder="Cari ID / nama / alamat" oninput="renderDis()" />
+          <select id="dis-filter" onchange="renderDis()">
+            <option value="ALL">Semua Status</option>
+            <option value="Belum">Belum Dihubungi</option>
+            <option value="Y">Bersedia [Y]</option>
+            <option value="N">Reschedule [N]</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
+        <div style="margin-top:8px;"><label>Tanggal update <span class="opt">(kosongkan = semua)</span></label><input type="date" id="dis-date" onchange="renderDis()" /></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>Peta Lokasi <span class="opt" id="dis-map-count"></span></span>
+          <button type="button" class="btn btn-outline btn-sm" id="dis-map-toggle" onclick="disMapToggle()">Tampilkan</button>
+        </div>
+        <div id="dis-map" style="display:none;"></div>
+        <p class="hint">Titik muncul untuk data yang punya koordinat. Ketuk titik lalu pilih Rute untuk membuka navigasi Google Maps.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex; gap:8px;">
+          <select id="dis-purge" style="flex:1">
+            <option value="selesai">Hapus data berstatus Selesai</option>
+            <option value="all">Hapus SEMUA data dismantle</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-danger-soft" onclick="disPurge()">Hapus</button>
+        </div>
+      </div>
+
+      <div id="dis-list"></div>
+      <input type="file" id="dis-file" accept="image/*" style="display:none" onchange="disFotoPicked(event)" />
+    </section>
+    <section id="tab-gudang" class="tab-section">
+      <div class="cust-stats" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="cust-stat"><strong id="gd-s-sisa" style="color:var(--tsel-red)">0</strong><span>Belum diserahkan</span></div>
+        <div class="cust-stat"><strong id="gd-s-kembali" style="color:var(--success)">0</strong><span>Sudah diserahkan</span></div>
+        <div class="cust-stat"><strong id="gd-s-nosn">0</strong><span>SN kosong</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Tambah ONT Lama</span></div>
+        <div class="form-row">
+          <div class="form-group"><label>ID Pelanggan</label><input type="text" id="gd-inet" list="all-ids" inputmode="numeric" /></div>
+          <div class="form-group"><label>Asal</label><select id="gd-sumber"><option>Replace</option><option>Dismantle</option></select></div>
+        </div>
+        <div class="form-group"><label>SN ONT</label><div style="display:flex; gap:6px;"><input type="text" id="gd-sn" /><button type="button" class="btn btn-outline btn-sm" style="height:auto" onclick="openScan('gd-sn')">Scan</button></div></div>
+        <button type="button" class="btn btn-primary" onclick="ontTambah()">+ Masukkan ke Daftar</button>
+        <p class="hint">ONT otomatis masuk daftar saat replace atau dismantle ditandai berhasil.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>ONT Belum Diserahkan</span><button type="button" class="btn btn-outline btn-sm" onclick="ontPilihSemua()">Pilih semua</button></div>
+        <div id="gd-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Serah Terima (<b id="gd-n-pilih">0</b> ONT dipilih)</span></div>
+        <div class="form-row">
+          <div class="form-group"><label>Tanggal</label><input type="date" id="bast-tgl" /></div>
+          <div class="form-group"><label>Nama Penerima *</label><input type="text" id="bast-penerima" placeholder="Petugas warehouse" /></div>
+        </div>
+        <div class="form-group"><label>Catatan</label><input type="text" id="bast-catatan" /></div>
+        <div class="photo-row" style="margin:0 0 12px;">
+          <div class="photo-slot" id="bast-ph0" onclick="bastPick(0)"></div>
+          <div class="photo-slot" id="bast-ph1" onclick="bastPick(1)"></div>
+        </div>
+        <input type="file" id="bast-file" accept="image/*" style="display:none" onchange="bastPicked(event)" />
+        <button type="button" class="btn btn-primary" onclick="bastSimpan()">Simpan Serah Terima</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Riwayat Serah Terima</span><button type="button" class="btn btn-outline btn-sm" onclick="ontCSV()">Simpan CSV</button></div>
+        <input type="text" id="gd-search" placeholder="Cari SN / ID / penerima / tanggal" oninput="renderGudang()" />
+      </div>
+      <div id="gd-hist"></div>
+    </section>
+  </main>
+  <div id="foto-view">
+    <div id="foto-stage"><img id="foto-big" alt="Foto" draggable="false" /></div>
+    <div class="fv-bar">
+      <button type="button" onclick="fvZoom(1.4)">+</button>
+      <button type="button" onclick="fvZoom(1 / 1.4)">-</button>
+      <button type="button" onclick="fvReset()">Reset</button>
+      <button type="button" onclick="fvClose()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- SCAN BARCODE -->
+  <div id="scan-modal" class="modal-backdrop" onclick="if (event.target === this) closeScan()">
+    <div class="modal-sheet">
+      <div class="card-title"><span>Scan Barcode SN</span><button type="button" class="btn btn-outline btn-sm" onclick="closeScan()">Tutup</button></div>
+      <div id="scan-reader" style="width:100%; min-height:120px;"></div>
+      <p class="hint" id="scan-msg">Arahkan kamera ke barcode SN pada label perangkat.</p>
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('scan-file').click()">Ambil / pilih foto barcode</button>
+      <input type="file" id="scan-file" accept="image/*" capture="environment" style="display:none" onchange="scanPhoto(event)" />
+    </div>
+  </div>
+
+  <!-- TELEGRAM -->
+  <div id="tg-modal" class="modal-backdrop" onclick="if (event.target === this) closeTgModal()">
+    <div class="modal-sheet">
+      <div class="card-title"><span>Telegram Channel</span><button type="button" class="btn btn-outline btn-sm" onclick="closeTgModal()">Tutup</button></div>
+      <p class="hint" style="margin-top:0;">Buat bot lewat @BotFather, jadikan bot sebagai admin channel (izin kirim pesan), lalu isi data di bawah.</p>
+      <div class="form-group"><label>Bot Token</label><input type="password" id="tg-token" autocomplete="off" placeholder="123456789:AAH..." /></div>
+      <div class="form-group"><label>Channel <span class="opt">(@username atau ID -100...)</span></label><input type="text" id="tg-chat" autocomplete="off" placeholder="@channel_saya" /></div>
+      <label style="display:flex; align-items:center; gap:8px; font-weight:600;"><input type="checkbox" id="tg-auto" style="width:auto; margin:0;" /> Kirim data input Replace / Dismantle otomatis</label>
+      <p class="hint" id="tg-msg"></p>
+      <div class="btn-grid">
+        <button type="button" class="btn btn-outline" onclick="tgTest()">Tes Kirim</button>
+        <button type="button" class="btn btn-primary" onclick="tgSave()">Simpan</button>
+      </div>
+      <p class="hint">Token tersimpan di perangkat ini dan di akun sinkron pribadi Anda, tidak di kode aplikasi.</p>
+    </div>
+  </div>
+
+  <!-- SINKRONISASI -->
+  <div id="sync-modal" class="modal-backdrop" onclick="if (event.target === this) closeSyncModal()">
+    <div class="modal-sheet">
+      <div class="card-title">
+        <span>Sinkronisasi Data</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSyncModal()">Tutup</button>
+      </div>
+      <div id="sync-body"></div>
+    </div>
+  </div>
+
+  <!-- EDITOR TEMPLATE -->
+  <div id="tpl-modal" class="modal-backdrop" onclick="if (event.target === this) closeTplEditor()">
+    <div class="modal-sheet">
+      <div class="card-title">
+        <span>Edit Template Pesan</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeTplEditor()">Tutup</button>
+      </div>
+
+      <div class="form-group">
+        <label>Pilih template</label>
+        <select id="tpl-key" onchange="tplSwitch()"></select>
+      </div>
+
+      <div class="form-group">
+        <label>Isi pesan</label>
+        <textarea id="tpl-text" rows="12" oninput="tplPreview()"></textarea>
+        <div class="status-chips" id="tpl-chips"></div>
+        <p class="hint">Ketuk tombol di atas untuk menyisipkan data otomatis. Baris yang berisi <b>{alamat}</b> otomatis dihapus kalau alamat kosong. Di WhatsApp: <b>*tebal*</b>, <i>_miring_</i>.</p>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama petugas</label>
+          <input type="text" id="tpl-petugas" oninput="tplPreview()" />
+        </div>
+        <div class="form-group">
+          <label>No. kontrak</label>
+          <input type="text" id="tpl-kontrak" oninput="tplPreview()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Salam</label>
+        <select id="tpl-salam" onchange="tplPreview()">
+          <option value="AUTO">Otomatis (sesuai jam HP)</option>
+          <option value="Selamat pagi">Selamat pagi</option>
+          <option value="Selamat siang">Selamat siang</option>
+          <option value="Selamat sore">Selamat sore</option>
+          <option value="Selamat malam">Selamat malam</option>
+        </select>
+      </div>
+
+      <label>Pratinjau (data contoh)</label>
+      <div class="preview-box" id="tpl-preview"></div>
+
+      <div class="btn-grid">
+        <button type="button" class="btn btn-outline" onclick="tplReset()">Reset ke Bawaan</button>
+        <button type="button" class="btn btn-primary" onclick="tplSave()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="wa" onclick="switchTab('wa', this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-item" data-tab="dis" onclick="switchTab('dis', this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span>
+      <span>Dismantle (<span id="nav-dis-count">0</span>)</span>
+    </button>
+    <button class="nav-item" data-tab="cust" onclick="switchTab('cust', this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c2 .7 3.5 2.7 3.5 5.1"/></svg></span>
+      <span>Pelanggan (<span id="nav-cust-count">0</span>)</span>
+    </button>
+    <button class="nav-item" data-tab="logic" onclick="switchTab('logic', this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span>
+      <span>Laporan</span>
+    </button>
+    <button class="nav-item" data-tab="gudang" onclick="switchTab('gudang', this)">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg></span>
+      <span>Gudang (<span id="nav-gd-count">0</span>)</span>
+    </button>
+  </nav>
+
+  <script src="leaflet.js"></script>
+  <script src="html5-qrcode.min.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    let currentJobType = 'replace';
+
+    const initialNotes = [];
+
+    let notesData = JSON.parse(localStorage.getItem('zaini_indihome_notes')) || initialNotes;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function switchTab(tabName, el) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      el.classList.add('active');
+      if (tabName === 'logic') generateLogicPreview();
+      if (tabName === 'cust') renderCust();
+      if (tabName === 'dis') renderDis();
+      if (tabName === 'gudang') renderGudang();
+      if (tabName === 'logic') progRender();
+    }
+
+    function goTab(name) {
+      switchTab(name, document.querySelector('.nav-item[data-tab="' + name + '"]'));
+      window.scrollTo({ top: 0 });
+    }
+
+    function getGreetingTime() {
+      const hour = new Date().getHours();
+      if (hour >= 4 && hour < 11) return 'Pagi';
+      if (hour >= 11 && hour < 15) return 'Siang';
+      if (hour >= 15 && hour < 18) return 'Sore';
+      return 'Malam';
+    }
+
+    function formatPhoneNumber(raw) {
+      let cleaned = (raw || '').replace(/\D/g, '');
+      if (cleaned.startsWith('0')) {
+        cleaned = '62' + cleaned.substring(1);
+      } else if (cleaned.startsWith('8')) {
+        cleaned = '62' + cleaned;
+      }
+      return cleaned;
+    }
+
+    function generateWaPreview(notify = false) {
+      document.getElementById('time-greeting-badge').textContent = 'Selamat ' + waktuWord();
+
+      const template = renderTemplate(getTemplate(currentJobType), tplVars({
+        nama: document.getElementById('wa-name').value.trim(),
+        inet: document.getElementById('wa-inet').value.trim() || '[No. Inet Belum Diisi]',
+        alamat: document.getElementById('wa-address').value.trim()
+      }));
+
+      document.getElementById('wa-preview').textContent = template;
+      if (notify) showToast('Pesan berhasil di-generate!');
+      return template;
+    }
+
+    function copyWaText() {
+      const text = generateWaPreview();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Teks WA berhasil disalin!');
+      });
+    }
+
+    function openWhatsApp() {
+      const rawPhone = document.getElementById('wa-phone').value.trim();
+      const phone = formatPhoneNumber(rawPhone);
+      if (!phone || phone.length < 10) {
+        alert('Nomor WhatsApp belum diisi atau kurang lengkap!');
+        return;
+      }
+      const text = generateWaPreview();
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    function resetWaForm() {
+      document.getElementById('wa-inet').value = '';
+      document.getElementById('wa-phone').value = '';
+      document.getElementById('wa-name').value = '';
+      document.getElementById('wa-address').value = '';
+      waSynced = null;
+      document.getElementById('wa-sync-hint').style.display = 'none';
+      generateWaPreview();
+      showToast('Form WA dibersihkan');
+    }
+
+    function transferToLogic() {
+      const inet = document.getElementById('wa-inet').value.trim();
+      const name = document.getElementById('wa-name').value.trim();
+      if (inet) document.getElementById('lg-inet').value = inet;
+      if (name) document.getElementById('lg-an').value = name;
+      generateLogicPreview();
+      goTab('logic');
+      showToast('Data dipindahkan ke form /logic');
+    }
+
+    function generateLogicPreview() {
+      const val = (id) => document.getElementById(id).value.trim();
+      const text = `/logic
+ACTION : ${val('lg-action')}
+SC LAMA : ${val('lg-sclama')}
+SC BARU : ${val('lg-scbaru')}
+IN / MANUAL : ${val('lg-inmanual')}
+STO : ${val('lg-sto')}
+A/N : ${val('lg-an')}
+NO VOICE 1 : ${val('lg-voice1')}
+NO VOICE 2 : ${val('lg-voice2')}
+NO INET : ${val('lg-inet')}
+ODP LAMA : ${val('lg-odplama')}
+ODP BARU : ${val('lg-odpbaru')}
+BC : ${val('lg-bc')}
+PORT : ${val('lg-port')}
+SN LAMA : ${val('lg-snlama')}
+SN BARU : ${val('lg-snbaru')}
+STB ID : ${val('lg-stbid')}
+TROUBLE / GGN : ${val('lg-trouble')}`;
+
+      document.getElementById('logic-preview').textContent = text;
+      if (typeof lgSync === 'function') lgSync();
+      return text;
+    }
+
+    function copyLogicText() {
+      const text = generateLogicPreview();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Format /logic disalin! Siap paste ke grup.');
+      });
+    }
+
+    function resetLogicForm() {
+      ['lg-sclama','lg-scbaru','lg-an','lg-voice1','lg-voice2','lg-inet','lg-odplama','lg-odpbaru','lg-bc','lg-port','lg-snlama','lg-snbaru'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('lg-action').value = 'CONFIG ULANG';
+      document.getElementById('lg-inmanual').value = '-';
+      document.getElementById('lg-sto').value = 'TEG';
+      document.getElementById('lg-stbid').value = '-';
+      document.getElementById('lg-trouble').value = 'replace ONT premium sekalian buka LAN 123';
+      generateLogicPreview();
+      showToast('Form /logic di-reset');
+    }
+
+    function saveNotesStorage() {
+      localStorage.setItem('zaini_indihome_notes', JSON.stringify(notesData));
+      renderNotes();
+      if (typeof ZA_SYNC !== 'undefined') ZA_SYNC.schedule();
+    }
+
+    function quickSaveNote(statusText) {
+      const inet = document.getElementById('wa-inet').value.trim();
+      if (!inet) {
+        alert('Isi No. Inet / ID Pelanggan terlebih dahulu untuk menyimpan catatan.');
+        return;
+      }
+      upsertNote(inet, statusText);
+      showToast(`Tersimpan: ${inet} (${statusText})`);
+    }
+
+    function upsertNote(inet, status) {
+      const idx = notesData.findIndex(item => item.inet === inet);
+      if (idx > -1) {
+        notesData[idx].status = status;
+        notesData[idx].ts = Date.now();
+      } else {
+        notesData.unshift({ inet, status, ts: Date.now() });
+      }
+      saveNotesStorage();
+    }
+
+    function deleteNote(index) {
+      if (confirm('Hapus catatan ini?')) {
+        tombAdd('notes', notesData[index].inet);
+        notesData.splice(index, 1);
+        saveNotesStorage();
+      }
+    }
+
+    function loadNoteToForm(inet) {
+      document.getElementById('wa-inet').value = inet;
+      generateWaPreview();
+      goTab('wa');
+      showToast(`No. Inet ${inet} dimuat`);
+    }
+
+    function renderNotes() {
+      const keyword = (document.getElementById('search-note').value || '').toLowerCase();
+      const container = document.getElementById('notes-list');
+      document.getElementById('note-count').textContent = notesData.length;
+
+      const filtered = notesData.filter(n =>
+        n.inet.toLowerCase().includes(keyword) || n.status.toLowerCase().includes(keyword)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color:#94A3B8; font-size:13px; padding:12px;">Data tidak ditemukan.</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const realIdx = notesData.indexOf(item);
+        const isDone = item.status.toLowerCase().includes('sudah');
+        return `
+          <div class="note-item">
+            <div>
+              <div class="note-inet">${item.inet}</div>
+              <div class="note-status">
+                <span class="badge-status ${isDone ? 'done' : ''}">${item.status}</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="loadNoteToForm('${item.inet}')">Pakai</button>
+              <button class="btn btn-sm" style="background:#FEE2E2; color:#DC2626;" onclick="deleteNote(${realIdx})">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyAllNotes() {
+      const text = notesData.map(n => `${n.inet} - ${n.status}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Semua daftar catatan disalin!');
+      });
+    }
+
+
+    // =====================================================
+    // TEMPLATE PESAN (bisa diedit) + DATA PELANGGAN
+    // =====================================================
+    const TEMPLATE_LABELS = {
+      replace: 'Replace (Ganti ONT)',
+      dismantle: 'Dismantle (Tarik)',
+      broadcast: 'Broadcast Pembaruan ONT/STB'
+    };
+
+    const DEFAULT_TEMPLATES = {
+      replace: `Halo Selamat {waktu}, Bapak/Ibu.
+
+Perkenalkan saya *{petugas}*, petugas teknisi IndiHome Tegal. Izin menghubungi Bapak/Ibu terkait jadwal pembaruan perangkat ke versi terbaru untuk nomor layanan:
+*{inet}*
+
+Mohon maaf jika akhir-akhir ini kualitas layanan internet/IPTV Bapak/Ibu terasa kurang maksimal. Hal ini umumnya terjadi karena perangkat lama yang digunakan belum mendukung versi terbaru.
+
+Sebagai tindak lanjut resmi Kontrak Jasa Instalasi & Pergantian ONT/STB antara PT Telkomsel dan PT Telkom Akses *(No. {kontrak})*, kami akan melakukan penggantian ke perangkat versi terbaru.
+
+📍 *Proses ini 100% GRATIS (tidak dipungut biaya apa pun)* dan mencakup:
+1️⃣ Pergantian perangkat ONT/STB baru.
+2️⃣ Pengetesan kualitas jaringan/layanan.
+3️⃣ Pengambilan kembali perangkat lama.
+
+Kira-kira kapan waktu yang luang agar tim kami bisa berkunjung untuk memproses penggantian perangkatnya? Mohon konfirmasi kesediaannya untuk jadwal besok hari ya Bapak/Ibu *(Balas Y / N)* 🙏
+
+_Info resmi lebih lanjut: Call Center 188 / IG @Telkomsel_
+_Terima kasih atas waktu dan kerja samanya._`,
+
+      dismantle: `Halo Selamat {waktu}, Bapak/Ibu *{nama}*.
+
+Perkenalkan saya *{petugas}*, petugas teknisi lapangan IndiHome area Tegal. Izin menghubungi Bapak/Ibu terkait tindak lanjut penarikan perangkat (ONT/Modem/STB) untuk nomor layanan yang sudah tidak aktif/berhenti berlangganan:
+*{inet}*
+Alamat: *{alamat}*
+
+Sesuai prosedur pengakhiran layanan PT Telkom / Telkom Akses, perangkat yang dipinjamkan selama masa berlangganan akan kami lakukan penjemputan/penarikan kembali oleh tim teknis resmi.
+
+📍 *Proses penarikan ini GRATIS (tidak dipungut biaya apa pun)* dan mencakup:
+1️⃣ Pengecekan kelengkapan perangkat (Modem/ONT, STB, Adaptor).
+2️⃣ Serah terima & berita acara penarikan perangkat.
+
+Kira-kira kapan waktu yang luang agar saya bisa mampir ke lokasi untuk pengambilan perangkatnya? Mohon konfirmasi kesediaannya untuk jadwal besok hari ya Bapak/Ibu *(Balas Y / N)* 🙏
+
+_Info resmi lebih lanjut: Call Center 188 / IG @Telkomsel_
+_Terima kasih atas perhatian dan kerja samanya._`,
+
+      broadcast: `{salam}, Bapak/Ibu Pelanggan IndiHome (No. Layanan: *{inet}*).
+
+Perkenalkan, saya *{petugas}*, petugas teknis IndiHome area Tegal.
+
+Mohon maaf apabila akhir-akhir ini kualitas layanan internet/IPTV Bapak/Ibu kurang optimal. Hal ini dapat terjadi karena perangkat ONT/STB yang digunakan belum menggunakan versi terbaru.
+
+Sebagai tindak lanjut Kontrak Jasa Instalasi & Pergantian ONT/STB antara PT Telkomsel dan PT Telkom Akses (No. {kontrak}), kami berencana melakukan pembaruan perangkat ke versi terbaru untuk meningkatkan kenyamanan layanan Anda.
+
+📍 *Proses ini GRATIS dan mencakup:*
+1️⃣ Pergantian perangkat ONT/STB versi terbaru.
+2️⃣ Pengetesan kualitas layanan.
+3️⃣ Penarikan perangkat lama.
+
+Apakah Bapak/Ibu berkenan jika proses pergantian ini dijadwalkan untuk *besok*?
+Mohon konfirmasinya dengan membalas *[Y / N]* atau informasikan jadwal yang Bapak/Ibu inginkan.
+
+---
+_Info lebih lanjut: Call Center 188 | Instagram @Telkomsel_
+Terima kasih atas perhatian dan kerja samanya. 🙏`
+    };
+
+    const PLACEHOLDERS = [
+      ['{nama}', 'Nama pelanggan'],
+      ['{inet}', 'No. layanan/inet'],
+      ['{alamat}', 'Alamat'],
+      ['{salam}', 'Selamat pagi/siang/…'],
+      ['{waktu}', 'Pagi/Siang/…'],
+      ['{petugas}', 'Nama petugas'],
+      ['{kontrak}', 'No. kontrak']
+    ];
+
+    const STATUS_LABEL = { Belum: 'Belum Dihubungi', Y: 'Bersedia [Y]', N: 'Reschedule [N]', Selesai: 'Selesai' };
+    const CUST_KEY = 'zaklik_pelanggan';
+
+    function loadJSON(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' ? v : fallback; }
+      catch (e) { return fallback; }
+    }
+    const $ = id => document.getElementById(id);
+
+    let tplOverrides = loadJSON('zaklik_templates', {});
+    let tplSettings = Object.assign(
+      { petugas: 'Abdilah', kontrak: 'M100005694', salam: localStorage.getItem('zaklik_salam') || 'AUTO' },
+      loadJSON('zaklik_tplsettings', {})
+    );
+    let custData = loadJSON(CUST_KEY, []);
+    if (!Array.isArray(custData)) custData = [];
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, ch => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+      ));
+    }
+
+    // ---------- Mesin template ----------
+    function getTemplate(key) {
+      const t = tplOverrides[key];
+      return (typeof t === 'string' && t.trim()) ? t : DEFAULT_TEMPLATES[key];
+    }
+
+    function salamFull(st = tplSettings) {
+      return st.salam !== 'AUTO' ? st.salam : 'Selamat ' + getGreetingTime().toLowerCase();
+    }
+
+    function waktuWord(st = tplSettings) {
+      const w = salamFull(st).replace(/^selamat\s+/i, '');
+      return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    }
+
+    function tplVars(d, st = tplSettings) {
+      return {
+        nama: d.nama || 'Pelanggan', inet: d.inet || '', alamat: d.alamat || '',
+        salam: salamFull(st), waktu: waktuWord(st), petugas: st.petugas, kontrak: st.kontrak
+      };
+    }
+
+    function renderTemplate(tpl, v) {
+      return tpl.split('\n')
+        .filter(line => !(line.includes('{alamat}') && !v.alamat)) // baris alamat dibuang jika kosong
+        .join('\n')
+        .replace(/\{(\w+)\}/g, (m, k) => Object.prototype.hasOwnProperty.call(v, k) ? v[k] : m);
+    }
+
+    // ---------- Editor template ----------
+    let tplDraft = {}, tplCurrent = 'replace';
+
+    function fillTemplateSelects() {
+      const opts = Object.keys(TEMPLATE_LABELS).map(k => `<option value="${k}">${esc(TEMPLATE_LABELS[k])}</option>`).join('');
+      $('tpl-key').innerHTML = opts;
+      $('cust-tpl').innerHTML = opts;
+      $('cust-tpl').value = localStorage.getItem('zaklik_cust_tpl') || 'broadcast';
+      $('tpl-chips').innerHTML = PLACEHOLDERS.map(p =>
+        `<button type="button" class="chip" title="${esc(p[1])}" onclick="tplInsert('${p[0]}')">${p[0]}</button>`).join('');
+    }
+
+    function saveCustTpl() { localStorage.setItem('zaklik_cust_tpl', $('cust-tpl').value); bumpSettingsTs(); ZA_SYNC.schedule(); }
+
+    function openTplEditor(key) {
+      tplDraft = {};
+      Object.keys(DEFAULT_TEMPLATES).forEach(k => { tplDraft[k] = getTemplate(k); });
+      tplCurrent = DEFAULT_TEMPLATES[key] ? key : 'replace';
+      $('tpl-key').value = tplCurrent;
+      $('tpl-text').value = tplDraft[tplCurrent];
+      $('tpl-petugas').value = tplSettings.petugas;
+      $('tpl-kontrak').value = tplSettings.kontrak;
+      $('tpl-salam').value = tplSettings.salam;
+      $('tpl-modal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+      tplPreview();
+    }
+
+    function closeTplEditor() {
+      $('tpl-modal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function tplDraftSettings() {
+      return {
+        petugas: $('tpl-petugas').value.trim() || 'Abdilah',
+        kontrak: $('tpl-kontrak').value.trim() || 'M100005694',
+        salam: $('tpl-salam').value
+      };
+    }
+
+    function tplPreview() {
+      const sample = { nama: 'Yeni Inka', inet: '141212103070', alamat: 'Jl Prof Soepomo No 1' };
+      $('tpl-preview').textContent = renderTemplate($('tpl-text').value, tplVars(sample, tplDraftSettings()));
+    }
+
+    function tplSwitch() {
+      tplDraft[tplCurrent] = $('tpl-text').value;
+      tplCurrent = $('tpl-key').value;
+      $('tpl-text').value = tplDraft[tplCurrent];
+      tplPreview();
+    }
+
+    function tplInsert(ph) {
+      const ta = $('tpl-text');
+      const a = ta.selectionStart == null ? ta.value.length : ta.selectionStart;
+      const b = ta.selectionEnd == null ? a : ta.selectionEnd;
+      ta.value = ta.value.slice(0, a) + ph + ta.value.slice(b);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = a + ph.length;
+      tplPreview();
+    }
+
+    function tplReset() {
+      if (!confirm('Kembalikan template "' + TEMPLATE_LABELS[tplCurrent] + '" ke bawaan?')) return;
+      tplDraft[tplCurrent] = DEFAULT_TEMPLATES[tplCurrent];
+      $('tpl-text').value = tplDraft[tplCurrent];
+      tplPreview();
+    }
+
+    function tplSave() {
+      tplDraft[tplCurrent] = $('tpl-text').value;
+      const next = {};
+      Object.keys(DEFAULT_TEMPLATES).forEach(k => {
+        const t = tplDraft[k];
+        if (t && t.trim() && t !== DEFAULT_TEMPLATES[k]) next[k] = t;
+      });
+      tplOverrides = next;
+      tplSettings = tplDraftSettings();
+      localStorage.setItem('zaklik_templates', JSON.stringify(tplOverrides));
+      localStorage.setItem('zaklik_tplsettings', JSON.stringify(tplSettings));
+      bumpSettingsTs();
+      closeTplEditor();
+      generateWaPreview();
+      showToast('Template disimpan');
+      ZA_SYNC.schedule();
+    }
+
+    // ---------- Data pelanggan ----------
+    function newCustId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function today() { return new Date().toLocaleDateString('id-ID'); }
+    function findCust(inet) { return custData.find(c => c.noLayanan === inet); }
+
+    function saveCust() {
+      localStorage.setItem(CUST_KEY, JSON.stringify(custData));
+      renderCust();
+      if (typeof ZA_SYNC !== 'undefined') ZA_SYNC.schedule();
+    }
+
+    function copyText(text, okMsg) {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(okMsg); } catch (e) { showToast('Gagal menyalin'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(fallback);
+      } else { fallback(); }
+    }
+
+    function buildCustMessage(c) {
+      const key = $('cust-tpl').value || 'broadcast';
+      return renderTemplate(getTemplate(key), tplVars({ nama: c.nama, inet: c.noLayanan, alamat: c.alamat }));
+    }
+
+    function custSendWA(id) {
+      const c = custData.find(x => x.id === id);
+      if (!c) return;
+      const phone = formatPhoneNumber(c.noWa);
+      if (!phone || phone.length < 10) { alert('Nomor WA pelanggan ini belum lengkap.'); return; }
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(buildCustMessage(c))}`, '_blank');
+    }
+
+    function custToForm(id) {
+      const c = custData.find(x => x.id === id);
+      if (!c) return;
+      $('wa-inet').value = c.noLayanan;
+      $('wa-phone').value = c.noWa;
+      $('wa-name').value = c.nama === 'Pelanggan' ? '' : c.nama;
+      $('wa-address').value = c.alamat || '';
+      waSynced = { phone: $('wa-phone').value, name: $('wa-name').value, addr: $('wa-address').value };
+      showWaHint(c);
+      generateWaPreview();
+      goTab('wa');
+      showToast('Data dimuat ke form WA');
+    }
+
+    function custSetStatus(id, status) {
+      const c = custData.find(x => x.id === id);
+      if (!c) return;
+      c.status = status; c.updatedAt = today(); c.ts = Date.now();
+      saveCust(); tgSchedule(c); zaDariStatus(c.noLayanan, 'Replace', status);
+    }
+
+    function custDelete(id) {
+      if (!confirm('Hapus data pelanggan ini?')) return;
+      tombAdd('customers', id);
+      custData = custData.filter(x => x.id !== id);
+      saveCust();
+    }
+
+    function matchFilter(c, f) {
+      if (f === 'ALL') return true;
+      if (f.startsWith('C:')) { const k = f.slice(2); return k === '*' ? !!c.catatan : (c.catatan || '').toLowerCase().includes(k); }
+      return c.status === f;
+    }
+    const CATATAN_OPSI = ['Belum respon', 'Tidak ada WA', 'Tidak ada nomor telfon', 'Sudah di ganti'];
+    function custSetCatatan(id, v) {
+      const c = custData.find(x => x.id === id); if (!c) return;
+      c.catatan = v === '__hapus' ? '' : v; c.ts = Date.now(); c.updatedAt = today(); saveCust();
+      if (c.catatan) progUpsert(c.noLayanan, c.catatan, katDariCatatan(c.catatan)); else progRemoveHari(c.noLayanan);
+      tgSchedule(c);
+    }
+
+    function renderCust() {
+      const q = ($('cust-search').value || '').toLowerCase();
+      const filter = $('cust-filter').value;
+      const count = st => custData.filter(c => c.status === st).length;
+      $('cust-stat-total').textContent = custData.length;
+      $('cust-stat-belum').textContent = count('Belum');
+      $('cust-stat-y').textContent = count('Y');
+      $('cust-stat-selesai').textContent = count('Selesai');
+      $('nav-cust-count').textContent = custData.length;
+      ['total:' + custData.length, 'belum:' + count('Belum'), 'y:' + count('Y'), 'selesai:' + count('Selesai')].forEach(x => { const [k, v] = x.split(':'); $('dash-' + k).textContent = v; });
+      refreshNotesView();
+      fillAllIds();
+      try { custMap.draw(false); } catch (e) {}
+      $('cust-datalist').innerHTML = custData.map(c => `<option value="${esc(c.noLayanan)}">${esc(c.nama)}</option>`).join('');
+
+      const list = custData.filter(c =>
+        matchFilter(c, filter) && matchDate(c.ts, 'cust-date') &&
+        (c.noLayanan.toLowerCase().includes(q) || c.nama.toLowerCase().includes(q) ||
+         (c.alamat || '').toLowerCase().includes(q) || (c.catatan || '').toLowerCase().includes(q) || c.noWa.includes(q))
+      );
+      const box = $('cust-list');
+      if (!list.length) {
+        box.innerHTML = '<div class="card"><p style="text-align:center; color:#94A3B8; font-size:13px;">' +
+          (custData.length ? 'Data tidak ditemukan.' : 'Belum ada data pelanggan.') + '</p></div>';
+        return;
+      }
+      box.innerHTML = list.map(c => `
+        <div class="card cust-item ${esc(c.status)}">
+          <div class="cust-head">
+            <span class="cust-no">${esc(c.noLayanan)}</span>
+            <span class="cust-badge ${esc(c.status)}">${esc(STATUS_LABEL[c.status] || c.status)}</span>
+          </div>
+          <div class="cust-meta">${esc(c.nama)} • WA: ${esc(c.noWa || '-')} • ${esc(c.updatedAt)}${c.catatan ? '<br>' + esc(c.catatan) : ''}</div>
+          ${(c.status === 'Y' || c.status === 'Selesai' || c.alamat) ? `<div style="display:flex; gap:6px; margin-top:8px;"><input type="text" style="margin:0; font-size:12px;" placeholder="Lokasi dari pelanggan (koordinat / link maps / alamat)" value="${esc(c.alamat)}" onchange="custSetLoc('${c.id}', this.value)" />${c.status === 'Y' && ptFrom(c.alamat) ? `<button type="button" class="btn btn-outline btn-sm" onclick="custMap.focus('${c.id}')">Peta</button>` : ''}${c.alamat ? `<button type="button" class="btn btn-primary btn-sm" onclick="custRute('${c.id}')">Rute</button>` : ''}</div>${c.status === 'Y' && !ptFrom(c.alamat) ? `<div class="hint" style="margin-top:4px; color:#B45309;">${c.alamat ? 'Koordinat belum terbaca. Pakai format lat, lng (contoh -6.8694, 109.1402) atau link Google Maps panjang.' : 'Isi lokasi (koordinat atau link Google Maps) agar muncul di peta.'}</div>` : ''}` : ''}
+          <div class="cust-actions">
+            <button type="button" class="btn btn-wa btn-sm" onclick="custSendWA('${c.id}')">Kirim WA</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="custToForm('${c.id}')">Form WA</button>
+            ${c.status === 'Y' ? `<button type="button" class="btn btn-primary btn-sm" onclick="custToLogic('${c.id}')">Laporan /logic</button>` : ''}
+            <select onchange="custSetCatatan('${c.id}', this.value)">
+              <option value="" disabled ${c.catatan ? '' : 'selected'}>Catatan</option>
+              ${CATATAN_OPSI.map(o => `<option value="${o}" ${(c.catatan || '').toLowerCase() === o.toLowerCase() ? 'selected' : ''}>${o}</option>`).join('')}
+              ${c.catatan && !CATATAN_OPSI.some(o => o.toLowerCase() === c.catatan.toLowerCase()) ? `<option selected>${esc(c.catatan)}</option>` : ''}
+              <option value="__hapus">Hapus catatan</option>
+            </select>
+            <select onchange="custSetStatus('${c.id}', this.value)">
+              ${Object.keys(STATUS_LABEL).map(k => `<option value="${k}" ${c.status === k ? 'selected' : ''}>${esc(STATUS_LABEL[k])}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-sm btn-danger-soft" onclick="custDelete('${c.id}')">Hapus</button>
+          </div>
+        </div>`).join('');
+    }
+
+    // ---------- Sinkron tab Pesan WA <-> Data pelanggan ----------
+    let waSynced = null; // nilai terakhir yang diisi otomatis dari data pelanggan
+
+    function showWaHint(c) {
+      const el = $('wa-sync-hint');
+      if (!c) { el.style.display = 'none'; return; }
+      el.textContent = 'Terhubung dengan data pelanggan • Status: ' + (STATUS_LABEL[c.status] || c.status);
+      el.style.display = 'block';
+    }
+
+    function onWaInetInput() {
+      const c = findCust($('wa-inet').value.trim());
+      const f = { phone: $('wa-phone'), name: $('wa-name'), addr: $('wa-address') };
+      if (c) {
+        const vals = { phone: c.noWa, name: c.nama === 'Pelanggan' ? '' : c.nama, addr: c.alamat || '' };
+        Object.keys(f).forEach(k => {
+          if (!f[k].value.trim() || (waSynced && f[k].value === waSynced[k])) f[k].value = vals[k];
+        });
+        waSynced = vals;
+      } else if (waSynced) {
+        Object.keys(f).forEach(k => { if (f[k].value === waSynced[k]) f[k].value = ''; });
+        waSynced = null;
+      }
+      showWaHint(c);
+      generateWaPreview();
+    }
+
+    function saveWaToCust() {
+      const inet = $('wa-inet').value.trim();
+      const noWa = $('wa-phone').value.trim();
+      if (!inet || !noWa) { alert('Isi No. Inet dan No. WhatsApp terlebih dahulu.'); return; }
+      const nama = $('wa-name').value.trim() || 'Pelanggan';
+      const alamat = $('wa-address').value.trim();
+      const c = findCust(inet);
+      if (c) { c.noWa = noWa; c.nama = nama; c.alamat = alamat; c.updatedAt = today(); c.ts = Date.now(); }
+      else custData.unshift({ id: newCustId(), noLayanan: inet, noWa, nama, alamat, status: 'Belum', updatedAt: today(), ts: Date.now() });
+      waSynced = { phone: noWa, name: $('wa-name').value.trim(), addr: alamat };
+      saveCust();
+      showWaHint(findCust(inet));
+      showToast(c ? 'Data pelanggan diperbarui' : 'Disimpan ke Data Pelanggan');
+    }
+
+    // ---------- CSV ----------
+    function parseCSV(text) {
+      text = text.replace(/^\uFEFF/, '');
+      const firstLine = text.split(/\r?\n/)[0] || '';
+      const sep = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ';' : ',';
+      const rows = []; let row = [], cur = '', q = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (q) {
+          if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') q = false;
+          else cur += ch;
+        } else if (ch === '"') q = true;
+        else if (ch === sep) { row.push(cur); cur = ''; }
+        else if (ch === '\n' || ch === '\r') {
+          if (ch === '\r' && text[i + 1] === '\n') i++;
+          row.push(cur); cur = ''; rows.push(row); row = [];
+        } else cur += ch;
+      }
+      if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+      return rows.filter(r => r.some(v => v.trim() !== ''));
+    }
+
+    function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+
+    const STATUS_DARI_TEKS = v => { const l = v.toLowerCase(); return (l.includes('bersedia') || l === 'y') ? 'Y' : (l.includes('reschedule') || l === 'n') ? 'N' : l.includes('selesai') ? 'Selesai' : 'Belum'; };
+    function importRows(rows) {
+      if (!rows.length) return 'File kosong.';
+      const head = rows[0].map(h => h.trim().toLowerCase().replace(/[^a-z]/g, ''));
+      const hasHead = !/\d/.test(rows[0][0] || '');
+      const ix = (n, d) => hasHead ? head.indexOf(n) : d;
+      const I = { no: Math.max(ix('nolayanan', 0), 0), wa: ix('nowa', 1), nama: ix('nama', 2), alamat: ix('alamat', 3), status: ix('status', -1), cat: ix('catatan', -1) };
+      const get = (r, i) => i >= 0 ? (r[i] || '').trim() : '';
+      let add = 0, upd = 0, skip = 0;
+      rows.slice(hasHead ? 1 : 0).forEach(r => {
+        const no = get(r, I.no); if (!no) { skip++; return; }
+        const wa = get(r, I.wa), nama = get(r, I.nama), alamat = get(r, I.alamat), cat = get(r, I.cat), c = findCust(no);
+        if (c) {
+          let ch = false;
+          if (!c.noWa && wa) { c.noWa = wa; ch = true; }
+          if ((!c.nama || c.nama === 'Pelanggan') && nama) { c.nama = nama; ch = true; }
+          if (!c.alamat && alamat) { c.alamat = alamat; ch = true; }
+          if (!c.catatan && cat) { c.catatan = cat; ch = true; }
+          if (ch) { c.ts = Date.now(); upd++; } else skip++;
+        } else {
+          custData.unshift({ id: newCustId(), noLayanan: no, noWa: wa, nama: nama || 'Pelanggan', alamat, catatan: cat, status: STATUS_DARI_TEKS(get(r, I.status)), updatedAt: today(), ts: Date.now() });
+          add++;
+        }
+      });
+      saveCust();
+      return `Import selesai.\nBaru: ${add}\nDiperbarui: ${upd}\nDilewati: ${skip}`;
+    }
+    function buildBackup() {
+      return JSON.stringify({ app: 'zaklik', v: 2, date: new Date().toISOString(), customers: custData, dismantle: disData, progress: progData, returns: retData, bast: bastData, logic: logData, templates: tplOverrides, settings: tplSettings }, null, 1);
+    }
+    function restoreBackup(b) {
+      if (!b || b.app !== 'zaklik') throw new Error('bukan file backup Rach-Klik');
+      const merge = (local, incoming) => {
+        let a = 0, u = 0;
+        (incoming || []).forEach(it => {
+          const i = local.findIndex(x => x.id === it.id || x.noLayanan === it.noLayanan);
+          if (i < 0) { local.push(it); a++; } else if ((it.ts || 0) > (local[i].ts || 0)) { local[i] = it; u++; }
+        });
+        return [a, u];
+      };
+      const [ca, cu] = merge(custData, b.customers), [da, du] = merge(disData, b.dismantle);
+      if (b.templates && Object.keys(b.templates).length && confirm('Backup berisi template pesan. Timpa template di perangkat ini?')) {
+        tplOverrides = b.templates; tplSettings = Object.assign(tplSettings, b.settings || {});
+        localStorage.setItem('zaklik_templates', JSON.stringify(tplOverrides)); localStorage.setItem('zaklik_tplsettings', JSON.stringify(tplSettings)); bumpSettingsTs();
+      }
+      [[progData, b.progress], [retData, b.returns], [bastData, b.bast], [logData, b.logic]].forEach(([local, incoming]) => (incoming || []).forEach(it => {
+        const i = local.findIndex(x => x.id === it.id);
+        if (i < 0) local.push(it); else if ((it.ts || 0) > (local[i].ts || 0)) local[i] = it;
+      }));
+      saveProg(); saveRet(); saveBast(); saveLog();
+      saveCust(); saveDis(); generateWaPreview();
+      return `Pemulihan selesai.\nPelanggan: ${ca} baru, ${cu} diperbarui\nDismantle: ${da} baru, ${du} diperbarui`;
+    }
+    function custImportFile(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const text = String(e.target.result).replace(/^\uFEFF/, '');
+        let msg;
+        try { msg = text.trim().startsWith('{') ? restoreBackup(JSON.parse(text)) : importRows(parseCSV(text)); }
+        catch (err) { msg = 'File tidak dapat dibaca: ' + err.message; }
+        alert(msg); event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+    async function custBackup() {
+      const json = buildBackup(), name = `Rach-Klik-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      const native = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform();
+      if (!native) {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' })); a.download = name; a.click();
+        showToast('Backup diunduh'); return;
+      }
+      try {
+        const f = new File([json], name, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return; }
+      } catch (e) {}
+      copyText(json, 'Backup disalin ke clipboard');
+    }
+
+    function custDeliverCSV(content, filename, okMsg) {
+      copyText(content, okMsg);
+      const native = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform();
+      if (native) return; // di aplikasi Android: cukup disalin ke clipboard
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' }));
+      link.download = filename;
+      link.click();
+    }
+
+    function custTemplateCSV() {
+      const csv = 'No_Layanan,No_WA,Nama,Alamat\n141212103070,081234567890,Yeni Inka,Jl Prof Soepomo No 1\n141212103071,085712345678,Siti Aminah,Jl. Melati No. 5';
+      custDeliverCSV(csv, 'Format_Pelanggan_ZA_Klik.csv', 'Format CSV disalin');
+    }
+
+    function custExportCSV() {
+      if (!custData.length) { alert('Belum ada data untuk diexport.'); return; }
+      const csv = 'No_Layanan,No_WA,Nama,Alamat,Status,Catatan,Tanggal_Update\n' + custData.map(c =>
+        [c.noLayanan, c.noWa, c.nama, c.alamat || '', STATUS_LABEL[c.status] || c.status, c.catatan || '', c.updatedAt].map(csvCell).join(',')
+      ).join('\n');
+      custDeliverCSV(csv, 'Laporan_Pelanggan_' + new Date().toISOString().slice(0, 10) + '.csv', 'Laporan CSV disalin ke clipboard');
+    }
+
+    fillTemplateSelects();
+
+    // =====================================================
+    // DASHBOARD: satu data (pelanggan + catatan), lokasi, hapus massal, scan SN
+    // =====================================================
+    (function migrateNotes() { // catatan lama -> data pelanggan (sekali)
+      if (localStorage.getItem('zaklik_notes_migrated')) return;
+      notesData.forEach(n => {
+        const c = findCust(n.inet);
+        if (c) { if (!c.catatan) c.catatan = n.status; }
+        else custData.push({ id: newCustId(), noLayanan: n.inet, noWa: '', nama: 'Pelanggan', alamat: '', catatan: n.status, status: 'Belum', updatedAt: today(), ts: n.ts || Date.now() });
+      });
+      localStorage.setItem(CUST_KEY, JSON.stringify(custData));
+      localStorage.setItem('zaklik_notes_migrated', '1');
+    })();
+
+    function refreshNotesView() {
+      notesData = custData.filter(c => c.catatan).map(c => ({ inet: c.noLayanan, status: c.catatan }));
+      renderNotes();
+    }
+    function upsertNote(inet, status) {
+      let c = findCust(inet);
+      if (!c) { c = { id: newCustId(), noLayanan: inet, noWa: $('wa-phone').value.trim(), nama: $('wa-name').value.trim() || 'Pelanggan', alamat: '', status: 'Belum', updatedAt: today() }; custData.unshift(c); }
+      c.catatan = status; c.updatedAt = today(); c.ts = Date.now();
+      saveCust(); progUpsert(c.noLayanan, status, katDariCatatan(status)); tgSchedule(c);
+    }
+    function deleteNote(index) {
+      const n = notesData[index], c = n && findCust(n.inet);
+      if (c && confirm('Hapus catatan ini?')) { c.catatan = ''; c.ts = Date.now(); saveCust(); }
+    }
+
+    let dashT;
+    function dashAutoSave() {
+      clearTimeout(dashT);
+      dashT = setTimeout(() => {
+        const inet = $('wa-inet').value.trim(), wa = $('wa-phone').value.trim();
+        if (!/^\d{12,}$/.test(inet)) return;
+        const waOk = wa.replace(/\D/g, '').length >= 9, nama = $('wa-name').value.trim();
+        let c = findCust(inet);
+        if (!c) { c = { id: newCustId(), noLayanan: inet, noWa: waOk ? wa : '', nama: nama || 'Pelanggan', alamat: '', catatan: '', status: 'Belum', updatedAt: today(), ts: Date.now() }; custData.unshift(c); saveCust(); }
+        else if ((waOk && c.noWa !== wa) || (nama && c.nama !== nama)) { if (waOk) c.noWa = wa; if (nama) c.nama = nama; c.ts = Date.now(); c.updatedAt = today(); saveCust(); }
+        showWaHint(c); $('wa-sync-hint').textContent = 'Tersimpan otomatis di data Pelanggan - ' + (STATUS_LABEL[c.status] || c.status);
+        tgSchedule(c);
+      }, 700);
+    }
+
+    function mapsUrl(v) {
+      v = (v || '').trim();
+      if (/^https?:\/\//i.test(v)) return v;
+      const m = v.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+      return m ? `https://www.google.com/maps?q=${m[1]},${m[2]}` : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v);
+    }
+    function custSetLoc(id, v) { const c = custData.find(x => x.id === id); if (c) { c.alamat = v.trim(); c.ts = Date.now(); saveCust(); } }
+    function custOpenMap(id) { const c = custData.find(x => x.id === id); if (c && c.alamat) window.open(mapsUrl(c.alamat), '_blank'); }
+    function custToLogic(id) {
+      const c = custData.find(x => x.id === id); if (!c) return;
+      $('lg-inet').value = c.noLayanan; $('lg-an').value = c.nama === 'Pelanggan' ? '' : c.nama;
+      generateLogicPreview(); goTab('logic');
+      showToast('Data dimuat ke laporan /logic');
+    }
+
+    function custPurge() {
+      const m = $('cust-purge').value;
+      const test = { nowa: c => !c.noWa, nocontact: c => /tidak ada (wa|nomor)/i.test(c.catatan || ''), belum: c => c.status === 'Belum', selesai: c => c.status === 'Selesai', all: () => true }[m];
+      const del = custData.filter(test);
+      if (!del.length) { alert('Tidak ada data yang cocok.'); return; }
+      if (!confirm(`Hapus ${del.length} data pelanggan? Tindakan ini tidak bisa dibatalkan.`)) return;
+      del.forEach(c => tombAdd('customers', c.id));
+      custData = custData.filter(c => !test(c));
+      saveCust(); showToast(del.length + ' data dihapus');
+    }
+
+    // ---------- Scan barcode SN ----------
+    let scanner = null, scanTarget = null;
+    function scanFormats() { const F = Html5QrcodeSupportedFormats; return [F.CODE_128, F.CODE_39, F.CODE_93, F.EAN_13, F.ITF, F.QR_CODE, F.DATA_MATRIX]; }
+    async function scanStop() { try { if (scanner) { await scanner.stop(); } scanner && scanner.clear(); } catch (e) {} scanner = null; }
+    async function openScan(id) {
+      scanTarget = id; $('scan-modal').classList.add('show'); $('scan-msg').textContent = 'Arahkan kamera ke barcode SN pada label perangkat.';
+      try {
+        scanner = new Html5Qrcode('scan-reader', { formatsToSupport: scanFormats(), useBarCodeDetectorIfSupported: true, verbose: false });
+        await scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 280, height: 110 } }, onScan, () => {});
+      } catch (e) { scanner = null; $('scan-msg').textContent = 'Kamera tidak bisa dibuka. Pakai tombol "Ambil / pilih foto barcode".'; }
+    }
+    async function closeScan() { await scanStop(); $('scan-modal').classList.remove('show'); }
+    async function onScan(text) {
+      $(scanTarget).value = String(text).trim().toUpperCase();
+      generateLogicPreview(); await closeScan(); showToast('SN terisi: ' + text.trim());
+    }
+    async function scanPhoto(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      await scanStop();
+      try { onScan(await new Html5Qrcode('scan-reader', { formatsToSupport: scanFormats(), verbose: false }).scanFile(f, false)); }
+      catch (e) { $('scan-msg').textContent = 'Barcode tidak terbaca. Foto lebih dekat dan fokus, lalu coba lagi.'; }
+      ev.target.value = '';
+    }
+    renderCust();
+
+    // =====================================================
+    // DISMANTLE (data terpisah + 2 foto, ikut tersinkron)
+    // =====================================================
+    const DIS_KEY = 'zaklik_dismantle';
+    let disData = loadJSON(DIS_KEY, []);
+    if (!Array.isArray(disData)) disData = [];
+    let disMapObj = null, disLayer = null, disMapOn = false, disMarkers = {};
+
+    function saveDis() {
+      localStorage.setItem(DIS_KEY, JSON.stringify(disData));
+      renderDis();
+      if (typeof ZA_SYNC !== 'undefined') ZA_SYNC.schedule();
+    }
+    function fdelAdd(keys) {
+      const l = loadJSON('zaklik_fdel', []); (Array.isArray(l) ? l : []).concat(keys);
+      localStorage.setItem('zaklik_fdel', JSON.stringify((Array.isArray(l) ? l : []).concat(keys)));
+    }
+    function normKoor(v) {
+      v = (v || '').trim(); const m = v.match(/(-?\d{1,3}\.\d+)[,\s]+(-?\d{1,3}\.\d+)/);
+      return m ? m[1] + ', ' + m[2] : v;
+    }
+
+    function parseDismantle(text) {
+      const out = []; let cur = null;
+      text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
+        let m;
+        if ((m = l.match(/^(14\d{10})(?:\s+(.+))?$/))) { cur = { noLayanan: m[1], nama: (m[2] || '').trim(), noWa: '', alamat: '', koordinat: '' }; out.push(cur); }
+        else if (!cur) return;
+        else if ((m = l.match(/^(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/))) cur.koordinat = m[1] + ', ' + m[2];
+        else if (/^(\+?62|0)\d{8,13}$/.test(l.replace(/[\s-]/g, ''))) cur.noWa = l.replace(/[\s+-]/g, '');
+        else cur.alamat = cur.alamat ? cur.alamat + ' ' + l : l;
+      });
+      return out;
+    }
+    function addDismantle() {
+      const rows = parseDismantle($('dis-raw').value);
+      if (!rows.length) { alert('Data tidak terbaca. Baris pertama harus berisi ID pelanggan (12 digit, diawali 14) lalu nama.'); return; }
+      let added = 0, updated = 0;
+      rows.slice().reverse().forEach(r => {
+        const d = disData.find(x => x.noLayanan === r.noLayanan);
+        if (d) { ['nama', 'noWa', 'alamat', 'koordinat'].forEach(k => { if (r[k]) d[k] = r[k]; }); d.ts = Date.now(); updated++; }
+        else { disData.unshift({ id: newCustId(), ...r, nama: r.nama || 'Pelanggan', status: 'Belum', updatedAt: today(), ts: Date.now() }); added++; }
+      });
+      rows.forEach(r => { const d = disData.find(x => x.noLayanan === r.noLayanan); if (d) tgScheduleDis(d); });
+      $('dis-raw').value = ''; saveDis();
+      showToast(`${added} data baru${updated ? ', ' + updated + ' diperbarui' : ''}`);
+    }
+
+    // ---------- Foto (IndexedDB: {d: dataURL, v: versi, up: perlu diunggah}) ----------
+    let _idb = null;
+    function idb() {
+      if (_idb) return Promise.resolve(_idb);
+      return new Promise((res, rej) => {
+        const r = indexedDB.open('zaklik', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('foto');
+        r.onsuccess = () => { _idb = r.result; res(_idb); }; r.onerror = () => rej(r.error);
+      });
+    }
+    async function fotoPut(k, v) { const d = await idb(); return new Promise(r => { const t = d.transaction('foto', 'readwrite'); t.objectStore('foto').put(v, k); t.oncomplete = r; t.onerror = r; }); }
+    async function fotoGet(k) {
+      try {
+        const d = await idb();
+        const v = await new Promise(r => { const q = d.transaction('foto').objectStore('foto').get(k); q.onsuccess = () => r(q.result || null); q.onerror = () => r(null); });
+        return typeof v === 'string' ? { d: v, v: Date.now(), up: true } : v;
+      } catch (e) { return null; }
+    }
+    async function fotoDel(k) { try { const d = await idb(); return await new Promise(r => { const t = d.transaction('foto', 'readwrite'); t.objectStore('foto').delete(k); t.oncomplete = r; t.onerror = r; }); } catch (e) {} }
+
+    function compressImg(file) {
+      return new Promise((res, rej) => {
+        const img = new Image();
+        img.onload = () => {
+          const s = Math.min(1, 1280 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = rej; img.src = URL.createObjectURL(file);
+      });
+    }
+
+    // ---------- Form input ----------
+    let newFoto = { 1: null, 2: null }, newFotoN = 1;
+    function setSlot(n, src) { $('dis-in-ph' + n).innerHTML = src ? `<img src="${src}" alt="Foto ${n}" />` : `Foto ${n}<br>(ketuk untuk tambah)`; }
+    function disFormReset() {
+      ['dis-in-id', 'dis-in-nama', 'dis-in-wa', 'dis-in-alamat', 'dis-in-koor'].forEach(i => { $(i).value = ''; });
+      newFoto = { 1: null, 2: null }; setSlot(1, null); setSlot(2, null);
+      $('dis-save-btn').textContent = 'Simpan Data Dismantle'; $('dis-form-title').textContent = 'Input Data Dismantle';
+    }
+    function pickNewFoto(n) { newFotoN = n; $('dis-new-file').click(); }
+    async function newFotoPicked(ev) {
+      const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+      try { newFoto[newFotoN] = await compressImg(f); setSlot(newFotoN, newFoto[newFotoN]); } catch (e) { alert('Foto tidak bisa dibaca.'); }
+    }
+    async function saveDisForm() {
+      const id = $('dis-in-id').value.trim();
+      if (!/^\d{9,}$/.test(id)) { alert('ID Pelanggan wajib diisi (angka).'); return; }
+      const data = { noLayanan: id, nama: $('dis-in-nama').value.trim() || 'Pelanggan', noWa: $('dis-in-wa').value.trim().replace(/[\s+-]/g, ''), alamat: $('dis-in-alamat').value.trim(), koordinat: normKoor($('dis-in-koor').value) };
+      let d = disData.find(x => x.noLayanan === id), dilewati = false;
+      if (d) Object.assign(d, data, { updatedAt: today(), ts: Date.now() });
+      else { d = { id: newCustId(), ...data, status: 'Belum', updatedAt: today(), ts: Date.now() }; disData.unshift(d); }
+      for (const n of [1, 2]) if (newFoto[n]) {
+        if (d['f' + n] || await fotoGet(d.id + '_' + n)) { dilewati = true; continue; }
+        const v = Date.now(); await fotoPut(d.id + '_' + n, { d: newFoto[n], v, up: true }); d['f' + n] = v; d.ts = v;
+      }
+      tgScheduleDis(d); disFormReset(); saveDis(); showToast(dilewati ? 'Tersimpan. Foto yang sudah terunggah tidak diganti' : 'Data dismantle disimpan');
+    }
+    // ---------- Foto di kartu ----------
+    let disFotoKey = null;
+    async function disFoto(id, n) {
+      disFotoKey = id + '_' + n;
+      const cur = await fotoGet(disFotoKey);
+      if (cur) { fvOpen(cur.d); return; }
+      $('dis-file').click();
+    }
+    async function disFotoPicked(ev) {
+      const f = ev.target.files[0]; ev.target.value = '';
+      if (!f || !disFotoKey) return;
+      const [id, n] = disFotoKey.split('_'), d = disData.find(x => x.id === id); if (!d) return;
+      try { const v = Date.now(); await fotoPut(disFotoKey, { d: await compressImg(f), v, up: true }); d['f' + n] = v; d.ts = v; saveDis(); showToast('Foto tersimpan'); tgScheduleDis(d); }
+      catch (e) { alert('Foto tidak bisa dibaca.'); }
+    }
+    function disSetStatus(id, st) { const d = disData.find(x => x.id === id); if (d) { d.status = st; d.updatedAt = today(); d.ts = Date.now(); saveDis(); tgScheduleDis(d); zaDariStatus(d.noLayanan, 'Dismantle', st); } }
+    function disDelete(id) {
+      if (!confirm('Hapus data dismantle ini beserta fotonya?')) return;
+      tombAdd('dismantle', id); fotoDel(id + '_1'); fotoDel(id + '_2'); fdelAdd([id + '_1', id + '_2']);
+      disData = disData.filter(x => x.id !== id); saveDis();
+    }
+    function disPurge() {
+      const test = $('dis-purge').value === 'all' ? () => true : d => d.status === 'Selesai';
+      const del = disData.filter(test);
+      if (!del.length) { alert('Tidak ada data yang cocok.'); return; }
+      if (!confirm(`Hapus ${del.length} data dismantle beserta fotonya? Tindakan ini tidak bisa dibatalkan.`)) return;
+      del.forEach(d => { tombAdd('dismantle', d.id); fotoDel(d.id + '_1'); fotoDel(d.id + '_2'); fdelAdd([d.id + '_1', d.id + '_2']); });
+      disData = disData.filter(d => !test(d)); saveDis(); showToast(del.length + ' data dihapus');
+    }
+    function disMap(id) { const d = disData.find(x => x.id === id); if (d && (d.koordinat || d.alamat)) window.open(mapsUrl(d.koordinat || d.alamat), '_blank'); }
+    function disSendWA(id) {
+      const d = disData.find(x => x.id === id); if (!d) return;
+      const phone = formatPhoneNumber(d.noWa);
+      if (!phone || phone.length < 10) { alert('Nomor WA belum ada / belum lengkap.'); return; }
+      const msg = renderTemplate(getTemplate('dismantle'), tplVars({ nama: d.nama, inet: d.noLayanan, alamat: d.alamat }));
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    function disCopy(id) {
+      const d = disData.find(x => x.id === id); if (!d) return;
+      copyText([d.noLayanan + ' ' + d.nama, d.noWa, d.alamat, d.koordinat].filter(Boolean).join('\n'), 'Data disalin');
+    }
+
+    function renderDis() {
+      $('nav-dis-count').textContent = disData.length;
+      const list = disFiltered();
+      disMapDraw(false); fillAllIds();
+      const box = $('dis-list');
+      if (!list.length) { box.innerHTML = '<div class="card"><p style="text-align:center; color:#94A3B8; font-size:13px;">' + (disData.length ? 'Data tidak ditemukan.' : 'Belum ada data dismantle.') + '</p></div>'; return; }
+      box.innerHTML = list.map(d => `
+        <div class="card cust-item ${esc(d.status)}">
+          <div class="cust-head"><span class="cust-no">${esc(d.noLayanan)}</span><span class="cust-badge ${esc(d.status)}">${esc(STATUS_LABEL[d.status] || d.status)}</span></div>
+          <div class="cust-meta"><b>${esc(d.nama)}</b> • WA: ${esc(d.noWa || '-')}<br>${esc(d.alamat || '-')}${d.koordinat ? '<br>' + esc(d.koordinat) : ''}${d.catatan ? '<br>Catatan: ' + esc(d.catatan) : ''}</div>
+          <div class="photo-row">
+            ${[1, 2].map(n => `<div class="photo-slot" id="ph-${d.id}-${n}" onclick="disFoto('${d.id}', ${n})">Foto ${n}<br>${d['f' + n] ? '(mengunduh)' : '(ketuk untuk tambah)'}</div>`).join('')}
+          </div>
+          <div class="cust-actions">
+            <button type="button" class="btn btn-wa btn-sm" onclick="disSendWA('${d.id}')">WA</button>
+            ${koorPt(d) ? `<button type="button" class="btn btn-outline btn-sm" onclick="disFokus('${d.id}')">Peta</button>` : ''}
+            ${d.koordinat || d.alamat ? `<button type="button" class="btn btn-primary btn-sm" onclick="disRute('${d.id}')">Rute</button>` : ''}
+            <button type="button" class="btn btn-outline btn-sm" onclick="disCopy('${d.id}')">Salin</button>
+            <select onchange="disSetStatus('${d.id}', this.value)">${Object.keys(STATUS_LABEL).map(k => `<option value="${k}" ${d.status === k ? 'selected' : ''}>${esc(STATUS_LABEL[k])}</option>`).join('')}</select>
+            <button type="button" class="btn btn-sm btn-danger-soft" onclick="disDelete('${d.id}')">Hapus</button>
+          </div>
+        </div>`).join('');
+      list.forEach(d => [1, 2].forEach(n => fotoGet(d.id + '_' + n).then(f => {
+        const el = $(`ph-${d.id}-${n}`); if (el && f) el.innerHTML = `<img src="${f.d}" alt="Foto ${n}" />`;
+      })));
+    }
+    disFormReset();
+    renderDis();
+
+
+    // =====================================================
+    // Tanggal, peta/rute dismantle, zoom foto, laporan progres
+    // =====================================================
+    function dayKey(ts) { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function tglIndo(k) { const [y, m, d] = k.split('-'); return d + '/' + m + '/' + y; }
+    function matchDate(ts, id) { const v = $(id).value; return !v || dayKey(ts || 0) === v; }
+    function fillAllIds() {
+      let dis = []; try { dis = disData; } catch (e) {}
+      const ids = [...new Set([...custData.map(c => c.noLayanan), ...dis.map(d => d.noLayanan)])];
+      $('all-ids').innerHTML = ids.map(v => `<option value="${esc(v)}"></option>`).join('');
+    }
+
+    function disFiltered() {
+      const q = ($('dis-search').value || '').toLowerCase(), f = $('dis-filter').value;
+      return disData.filter(d => (f === 'ALL' || d.status === f) && matchDate(d.ts, 'dis-date') &&
+        [d.noLayanan, d.nama, d.alamat, d.noWa].some(v => String(v || '').toLowerCase().includes(q)));
+    }
+    function ptFrom(t) {
+      t = String(t || '');
+      const dms = t.match(/(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*([\d.]+)\s*["″”]?\s*([NSns])[\s,;]*(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*([\d.]+)\s*["″”]?\s*([EWew])/);
+      if (dms) {
+        const f = (d, m, sc, h) => { const v = +d + +m / 60 + +sc / 3600; return /[SsWw]/.test(h) ? -v : v; };
+        return [f(dms[1], dms[2], dms[3], dms[4]), f(dms[5], dms[6], dms[7], dms[8])];
+      }
+      const m = t.match(/!3d(-?\d{1,3}\.\d+)!4d(-?\d{1,3}\.\d+)/) || t.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/) || t.match(/(-?\d{1,3}\.\d+)\s+(-?\d{1,3}\.\d+)/);
+      return m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180 ? [+m[1], +m[2]] : null;
+    }
+    function koorPt(d) { return ptFrom(d.koordinat); }
+
+    function makeMap(c) {
+      let obj = null, layer = null, on = false, mk = {};
+      function draw(fit) {
+        const items = c.items();
+        const tot = c.total ? c.total() : null;
+        $(c.count).textContent = tot !== null ? '(' + items.length + ' titik dari ' + tot + ' bersedia)' : (items.length ? '(' + items.length + ' titik)' : '(belum ada koordinat)');
+        if (!on) return;
+        if (typeof L === 'undefined') { $(c.el).innerHTML = '<p class="hint" style="padding:12px;">Library peta tidak termuat.</p>'; return; }
+        if (!obj) {
+          obj = L.map(c.el).setView([-6.87, 109.14], 12);
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(obj);
+          layer = L.layerGroup().addTo(obj);
+        }
+        layer.clearLayers(); mk = {};
+        items.forEach(it => {
+          mk[it.id] = L.marker(it.pt, { icon: L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [24, 24], iconAnchor: [12, 24], popupAnchor: [0, -22] }) }).addTo(layer).bindPopup(it.html);
+        });
+        setTimeout(() => { obj.invalidateSize(); if (fit && items.length) obj.fitBounds(items.map(i => i.pt), { padding: [30, 30], maxZoom: 16 }); }, 60);
+      }
+      return {
+        draw,
+        toggle() { on = !on; $(c.el).style.display = on ? 'block' : 'none'; $(c.toggle).textContent = on ? 'Sembunyikan' : 'Tampilkan'; if (on) draw(true); },
+        focus(id) {
+          const it = c.items().find(i => i.id === id); if (!it) return;
+          if (!on) this.toggle(); else draw(false);
+          setTimeout(() => { obj.setView(it.pt, 17); if (mk[id]) mk[id].openPopup(); $(c.el).scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+        }
+      };
+    }
+    const custMap = makeMap({
+      el: 'cust-map', count: 'cust-map-count', toggle: 'cust-map-toggle', total: () => custData.filter(c => c.status === 'Y').length,
+      items: () => custData.filter(c => c.status === 'Y').map(c => ({
+        id: c.id, pt: ptFrom(c.alamat),
+        html: `<b>${esc(c.nama)}</b><br>${esc(c.noLayanan)}<br>WA: ${esc(c.noWa || '-')}<br><button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="custRute('${c.id}')">Rute</button>`
+      })).filter(i => i.pt)
+    });
+    function custRute(id) {
+      const c = custData.find(x => x.id === id); if (!c || !c.alamat) return;
+      const pt = ptFrom(c.alamat), a = c.alamat.trim();
+      window.open(pt ? `https://www.google.com/maps/dir/?api=1&destination=${pt.join(',')}&travelmode=driving`
+        : /^https?:\/\//i.test(a) ? a : 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(a) + '&travelmode=driving', '_blank');
+    }
+
+    function disMapToggle() {
+      disMapOn = !disMapOn;
+      $('dis-map').style.display = disMapOn ? 'block' : 'none';
+      $('dis-map-toggle').textContent = disMapOn ? 'Sembunyikan' : 'Tampilkan';
+      if (disMapOn) disMapDraw(true);
+    }
+    function disMapDraw(fit) {
+      const pts = [];
+      disFiltered().forEach(d => { const pt = koorPt(d); if (pt) pts.push(pt); });
+      $('dis-map-count').textContent = pts.length ? '(' + pts.length + ' titik)' : '(belum ada koordinat)';
+      if (!disMapOn) return;
+      if (typeof L === 'undefined') { $('dis-map').innerHTML = '<p class="hint" style="padding:12px;">Library peta tidak termuat.</p>'; return; }
+      if (!disMapObj) {
+        disMapObj = L.map('dis-map').setView([-6.87, 109.14], 12);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(disMapObj);
+        disLayer = L.layerGroup().addTo(disMapObj);
+      }
+      disLayer.clearLayers(); disMarkers = {};
+      disFiltered().forEach(d => {
+        const pt = koorPt(d); if (!pt) return;
+        const mk = L.marker(pt, { icon: L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [24, 24], iconAnchor: [12, 24], popupAnchor: [0, -22] }) }).addTo(disLayer);
+        mk.bindPopup(`<b>${esc(d.nama)}</b><br>${esc(d.noLayanan)}<br>${esc(d.alamat || '')}<br><button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="disRute('${d.id}')">Rute</button>`);
+        disMarkers[d.id] = mk;
+      });
+      setTimeout(() => { disMapObj.invalidateSize(); if (fit && pts.length) disMapObj.fitBounds(pts, { padding: [30, 30], maxZoom: 16 }); }, 60);
+    }
+    function disFokus(id) {
+      const d = disData.find(x => x.id === id), pt = d && koorPt(d); if (!pt) return;
+      if (!disMapOn) disMapToggle(); else disMapDraw(false);
+      setTimeout(() => { disMapObj.setView(pt, 17); if (disMarkers[id]) disMarkers[id].openPopup(); $('dis-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+    }
+    function disRute(id) {
+      const d = disData.find(x => x.id === id); if (!d) return;
+      const pt = koorPt(d), dest = pt ? pt.join(',') : encodeURIComponent(d.alamat || '');
+      window.open('https://www.google.com/maps/dir/?api=1&destination=' + dest + '&travelmode=driving', '_blank');
+    }
+
+    // ---------- Zoom foto ----------
+    const fv = { s: 1, x: 0, y: 0, p: new Map(), d0: 0, s0: 1, t: 0 };
+    function fvApply() { $('foto-big').style.transform = `translate(${fv.x}px, ${fv.y}px) scale(${fv.s})`; }
+    function fvReset() { fv.s = 1; fv.x = fv.y = 0; fvApply(); }
+    function fvOpen(src) { $('foto-big').src = src; fvReset(); $('foto-view').classList.add('show'); }
+    function fvClose() { $('foto-view').classList.remove('show'); }
+    function fvSet(ns) {
+      ns = Math.min(8, Math.max(1, ns)); const k = ns / fv.s;
+      fv.x *= k; fv.y *= k; fv.s = ns; if (ns === 1) fv.x = fv.y = 0; fvApply();
+    }
+    function fvZoom(f) { fvSet(fv.s * f); }
+    (function fvInit() {
+      const st = $('foto-stage');
+      st.addEventListener('pointerdown', e => {
+        st.setPointerCapture(e.pointerId); fv.p.set(e.pointerId, [e.clientX, e.clientY]);
+        if (fv.p.size === 2) { const [a, b] = [...fv.p.values()]; fv.d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); fv.s0 = fv.s; }
+        else { const n = Date.now(); if (n - fv.t < 300) fvSet(fv.s > 1 ? 1 : 3); fv.t = n; }
+      });
+      st.addEventListener('pointermove', e => {
+        if (!fv.p.has(e.pointerId)) return;
+        const prev = fv.p.get(e.pointerId); fv.p.set(e.pointerId, [e.clientX, e.clientY]);
+        if (fv.p.size === 2) { const [a, b] = [...fv.p.values()]; fvSet(fv.s0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / fv.d0); }
+        else if (fv.s > 1) { fv.x += e.clientX - prev[0]; fv.y += e.clientY - prev[1]; fvApply(); }
+      });
+      const up = e => { fv.p.delete(e.pointerId); };
+      st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+      st.addEventListener('wheel', e => { e.preventDefault(); fvZoom(e.deltaY < 0 ? 1.2 : 1 / 1.2); }, { passive: false });
+    })();
+
+    // ---------- Laporan: kirim Telegram + progres harian ----------
+    async function kirimTelegram(text) {
+      if (!tgReady()) {
+        copyText(text, 'Disalin. Atur bot Telegram agar terkirim otomatis');
+        window.open('https://t.me/share/url?url=%20&text=' + encodeURIComponent(text), '_blank');
+        return;
+      }
+      try { showToast('Mengirim ke channel...'); await tgSend(text); showToast('Terkirim ke channel Telegram'); }
+      catch (e) { copyText(text, 'Gagal kirim: ' + tgErr(e) + '. Teks disalin'); }
+    }
+    function lgInetInput() {
+      generateLogicPreview();
+      const v = $('lg-inet').value.trim(), r = custData.find(c => c.noLayanan === v) || disData.find(d => d.noLayanan === v);
+      if (r && !$('lg-an').value.trim() && r.nama !== 'Pelanggan') { $('lg-an').value = r.nama; generateLogicPreview(); }
+    }
+
+    const PROG_KEY = 'zaklik_progres';
+    let progData = loadJSON(PROG_KEY, []); if (!Array.isArray(progData)) progData = [];
+    let progKat = 'Kendala';
+    const PROG_PRESET = ['sudah diambil petugas lain', 'rumah kosong', 'nte tidak ada di pelanggan', 'perangkat sudah ditarik', 'pelanggan pindah alamat', 'belum respon', 'close belum tactical', 'close WO (berhasil replace)', 'ONT berhasil ditarik'];
+    function progSetKat(k) { progKat = k; document.querySelectorAll('#prog-kat .seg').forEach(b => b.classList.toggle('on', b.dataset.k === k)); }
+    function progInetInput() {
+      const v = $('prog-inet').value.trim();
+      if (disData.some(d => d.noLayanan === v)) progSetKat('Dismantle'); else if (custData.some(c => c.noLayanan === v)) progSetKat('Replace');
+    }
+    function saveProg() {
+      localStorage.setItem(PROG_KEY, JSON.stringify(progData)); progRender();
+      if (typeof ZA_SYNC !== 'undefined') ZA_SYNC.schedule();
+    }
+    function progAdd() {
+      const inet = $('prog-inet').value.trim(), ket = $('prog-ket').value.trim();
+      if (!inet || !ket) { alert('ID pelanggan dan keterangan wajib diisi.'); return; }
+      const tgl = $('prog-tgl').value || dayKey(Date.now()), ex = progData.find(x => x.tgl === tgl && x.inet === inet);
+      const done = isDone(ket, progKat);
+      if (ex) { ex.ket = ket; ex.kat = progKat; ex.done = done; ex.ts = Date.now(); }
+      else progData.unshift({ id: newCustId(), tgl, inet, ket, kat: progKat, done, ts: Date.now() });
+      // ID baru otomatis masuk data Pelanggan / Dismantle
+      const baru = { id: newCustId(), noLayanan: inet, noWa: '', nama: zaNama(inet) || 'Pelanggan', alamat: '', status: 'Belum', updatedAt: today(), ts: Date.now() };
+      if (progKat === 'Dismantle') { if (!disData.some(x => x.noLayanan === inet)) disData.unshift({ ...baru, koordinat: '' }); }
+      else if (!custData.some(x => x.noLayanan === inet) && !disData.some(x => x.noLayanan === inet)) custData.unshift(baru);
+      const c = custData.find(x => x.noLayanan === inet), d = disData.find(x => x.noLayanan === inet);
+      if (progKat !== 'Dismantle' && c) { c.catatan = ket; c.ts = Date.now(); c.updatedAt = today(); saveCust(); tgSchedule(c); }
+      if (progKat === 'Dismantle' && d) { d.catatan = ket; d.ts = Date.now(); d.updatedAt = today(); saveDis(); tgScheduleDis(d); }
+      $('prog-inet').value = ''; $('prog-ket').value = ''; saveProg(); zaTerapkan(inet, progKat, done);
+      $('rk-dari').value = $('rk-sampai').value = tgl; progRender(); showToast('Ditambahkan ke laporan');
+    }
+    function progDel(id) {
+      if (!confirm('Hapus baris laporan ini?')) return;
+      tombAdd('progress', id); progData = progData.filter(x => x.id !== id); saveProg();
+    }
+    function progRows() { const t = $('prog-tgl').value; return progData.filter(p => p.tgl === t).slice().reverse(); }
+    function progText() {
+      const rows = progRows(); if (!rows.length) return '';
+      const g = k => rows.filter(p => p.kat === k).map(p => `${p.inet} - ${p.ket}`);
+      return 'Laporan Progres ' + tglIndo($('prog-tgl').value) + '\n\n' +
+        ['Kendala', 'Dismantle', 'Replace'].filter(k => g(k).length).map(k => `${k} :\n${g(k).join('\n')}`).join('\n\n');
+    }
+    function progRender() {
+      const rows = progRows(), box = $('prog-list');
+      if (!rows.length) { box.innerHTML = '<p class="hint" style="text-align:center;">Belum ada laporan pada tanggal ini.</p>'; return; }
+      box.innerHTML = ['Kendala', 'Dismantle', 'Replace'].map(k => {
+        const r = rows.filter(p => p.kat === k); if (!r.length) return '';
+        return `<div class="prog-h">${k} (${r.length})</div>` + r.map(p =>
+          `<div class="prog-row"><span><b>${esc(p.inet)}</b> - ${esc(p.ket)}</span><button type="button" class="btn btn-sm btn-danger-soft" onclick="progDel('${p.id}')">Hapus</button></div>`).join('');
+      }).join('');
+    }
+    function progSalin() { const t = progText(); if (!t) { alert('Belum ada laporan pada tanggal ini.'); return; } copyText(t, 'Laporan disalin'); }
+    function progKirim() { const t = progText(); if (!t) { alert('Belum ada laporan pada tanggal ini.'); return; } kirimTelegram(t); }
+    (function progInit() {
+      $('prog-tgl').value = dayKey(Date.now()); progSetKat('Kendala');
+      $('prog-presets').innerHTML = PROG_PRESET.map(t => `<button type="button" class="chip" onclick="$('prog-ket').value = '${t}'">${t}</button>`).join('');
+      progRender();
+    })();
+
+
+    // =====================================================
+    // TELEGRAM BOT: laporan & data input terkirim otomatis ke channel
+    // =====================================================
+    const TG_KEY = 'zaklik_tg';
+    let tgCfg = Object.assign({ token: '', chat: '', auto: true }, loadJSON(TG_KEY, {}));
+    const tgReady = () => !!(tgCfg.token && tgCfg.chat);
+    const tgBusy = new Set(), tgAgain = new Set(), tgTimers = {};
+
+    function paintTg() { const b = $('tg-btn'); if (b) b.className = 'sync-btn ' + (tgReady() ? 'ok' : 'off'); }
+    function tgErr(e) {
+      const m = String((e && (e.desc || e.message)) || e);
+      if (/unauthorized|not found.*bot|404/i.test(m) && !/chat/i.test(m)) return 'Token bot salah';
+      if (/chat not found|CHAT_ID/i.test(m)) return 'Channel tidak ditemukan atau bot belum jadi admin';
+      if (/not enough rights|forbidden|administrator/i.test(m)) return 'Bot belum diberi izin kirim pesan di channel';
+      if (/failed to fetch|network/i.test(m)) return 'Tidak ada internet';
+      return m;
+    }
+    async function tgCall(method, body, isForm) {
+      const r = await fetch(`https://api.telegram.org/bot${tgCfg.token}/${method}`, {
+        method: 'POST', headers: isForm ? undefined : { 'Content-Type': 'application/json' }, body: isForm ? body : JSON.stringify(body)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!j.ok) { const e = new Error(j.description || 'HTTP ' + r.status); e.desc = j.description; throw e; }
+      return j.result;
+    }
+    const tgSend = text => tgCall('sendMessage', { chat_id: tgCfg.chat, text });
+    function dataToBlob(u) {
+      const [h, b] = u.split(','), bin = atob(b), a = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      return new Blob([a], { type: (h.match(/:(.*?);/) || [, 'image/jpeg'])[1] });
+    }
+
+    function openTgModal() {
+      $('tg-token').value = tgCfg.token; $('tg-chat').value = tgCfg.chat; $('tg-auto').checked = tgCfg.auto !== false; $('tg-msg').textContent = '';
+      $('tg-modal').classList.add('show'); document.body.style.overflow = 'hidden';
+    }
+    function closeTgModal() { $('tg-modal').classList.remove('show'); document.body.style.overflow = ''; }
+    function tgSave() {
+      tgCfg = { token: $('tg-token').value.trim(), chat: $('tg-chat').value.trim(), auto: $('tg-auto').checked };
+      localStorage.setItem(TG_KEY, JSON.stringify(tgCfg)); bumpSettingsTs(); ZA_SYNC.schedule(); paintTg(); closeTgModal(); showToast('Pengaturan Telegram disimpan');
+    }
+    async function tgTest() {
+      tgCfg = Object.assign(tgCfg, { token: $('tg-token').value.trim(), chat: $('tg-chat').value.trim() });
+      if (!tgReady()) { $('tg-msg').textContent = 'Isi token dan channel dulu.'; return; }
+      $('tg-msg').textContent = 'Mengirim...';
+      try { await tgSend('Tes koneksi Rach-Klik: berhasil.'); $('tg-msg').textContent = 'Berhasil terkirim ke channel.'; }
+      catch (e) { $('tg-msg').textContent = 'Gagal: ' + tgErr(e); }
+    }
+
+    const tgLine = (k, v) => v ? k + ': ' + v : null;
+    function tgTextCust(c) {
+      return ['REPLACE', 'ID: ' + c.noLayanan, tgLine('Nama', c.nama), tgLine('WA', c.noWa), tgLine('Lokasi', c.alamat), 'Status: ' + (STATUS_LABEL[c.status] || c.status), tgLine('Catatan', c.catatan), 'Tanggal: ' + c.updatedAt].filter(Boolean).join('\n');
+    }
+    function tgTextDis(d) {
+      const k = d.koordinat ? d.koordinat + '\nhttps://www.google.com/maps?q=' + d.koordinat.replace(/\s/g, '') : '';
+      return ['DISMANTLE', 'ID: ' + d.noLayanan, tgLine('Nama', d.nama), tgLine('WA', d.noWa), tgLine('Alamat', d.alamat), tgLine('Koordinat', k), 'Status: ' + (STATUS_LABEL[d.status] || d.status), tgLine('Catatan', d.catatan), 'Tanggal: ' + (d.updatedAt || today())].filter(Boolean).join('\n');
+    }
+    function tgSchedule(c) { if (!tgReady() || !tgCfg.auto) return; clearTimeout(tgTimers[c.id]); tgTimers[c.id] = setTimeout(() => tgSyncCust(c.id), 2000); }
+    function tgScheduleDis(d) { if (!tgReady() || !tgCfg.auto) return; clearTimeout(tgTimers[d.id]); tgTimers[d.id] = setTimeout(() => tgSyncDis(d.id), 2000); }
+
+    async function tgGuard(id, run, again) {
+      if (tgBusy.has(id)) { tgAgain.add(id); return; }
+      tgBusy.add(id);
+      try { await run(); } catch (e) { showToast('Telegram: ' + tgErr(e)); }
+      finally { tgBusy.delete(id); if (tgAgain.delete(id)) again(id); }
+    }
+    const tgEditGone = e => /message to edit not found|MESSAGE_ID_INVALID|message can't be edited/i.test(e.message);
+
+    function tgSyncCust(id) {
+      const c = custData.find(x => x.id === id); if (!c || !tgReady() || !tgCfg.auto) return;
+      return tgGuard(id, async () => {
+        const text = tgTextCust(c);
+        if (c.tgMsg) {
+          try { await tgCall('editMessageText', { chat_id: tgCfg.chat, message_id: c.tgMsg, text }); }
+          catch (e) { if (tgEditGone(e)) { c.tgMsg = null; saveCust(); tgAgain.add(id); } else if (!/not modified/i.test(e.message)) throw e; }
+        } else { const m = await tgSend(text); c.tgMsg = m.message_id; c.ts = Date.now(); saveCust(); }
+      }, tgSyncCust);
+    }
+
+    function tgSyncDis(id) {
+      const d = disData.find(x => x.id === id); if (!d || !tgReady() || !tgCfg.auto) return;
+      return tgGuard(id, async () => {
+        const text = tgTextDis(d), ph = [await fotoGet(id + '_1'), await fotoGet(id + '_2')];
+        const send = (method, fd) => tgCall(method, fd, true);
+        if (!d.tgMsg) {
+          const have = [0, 1].filter(i => ph[i]);
+          if (have.length === 2) {
+            const fd = new FormData(); fd.append('chat_id', tgCfg.chat);
+            fd.append('media', JSON.stringify([{ type: 'photo', media: 'attach://p1', caption: text }, { type: 'photo', media: 'attach://p2' }]));
+            fd.append('p1', dataToBlob(ph[0].d), 'foto1.jpg'); fd.append('p2', dataToBlob(ph[1].d), 'foto2.jpg');
+            const r = await send('sendMediaGroup', fd); d.tgMsg = r[0].message_id; d.tgPhoto = true; d.tgP1 = d.tgP2 = true;
+          } else if (have.length === 1) {
+            const fd = new FormData(); fd.append('chat_id', tgCfg.chat); fd.append('caption', text); fd.append('photo', dataToBlob(ph[have[0]].d), 'foto.jpg');
+            const r = await send('sendPhoto', fd); d.tgMsg = r.message_id; d.tgPhoto = true; d['tgP' + (have[0] + 1)] = true;
+          } else { const r = await tgSend(text); d.tgMsg = r.message_id; d.tgPhoto = false; }
+          d.ts = Date.now(); saveDis(); return;
+        }
+        try { await tgCall(d.tgPhoto ? 'editMessageCaption' : 'editMessageText', d.tgPhoto ? { chat_id: tgCfg.chat, message_id: d.tgMsg, caption: text } : { chat_id: tgCfg.chat, message_id: d.tgMsg, text }); }
+        catch (e) { if (tgEditGone(e)) { d.tgMsg = null; saveDis(); tgAgain.add(id); return; } if (!/not modified/i.test(e.message)) throw e; }
+        let changed = false;
+        for (const n of [1, 2]) if (ph[n - 1] && !d['tgP' + n]) {
+          const fd = new FormData(); fd.append('chat_id', tgCfg.chat); fd.append('caption', `Foto ${n} - ${d.noLayanan} ${d.nama}`); fd.append('photo', dataToBlob(ph[n - 1].d), 'foto.jpg');
+          await send('sendPhoto', fd); d['tgP' + n] = true; changed = true;
+        }
+        if (changed) { d.ts = Date.now(); saveDis(); }
+      }, tgSyncDis);
+    }
+
+    // ---------- Catatan pelanggan <-> laporan progres ----------
+    const katDariCatatan = k => /sudah|ganti/i.test(k) ? 'Replace' : 'Kendala';
+    function progUpsert(inet, ket, kat) {
+      const t = dayKey(Date.now()), ex = progData.find(x => x.tgl === t && x.inet === inet);
+      const done = isDone(ket, kat);
+      if (ex) { ex.ket = ket; ex.kat = kat; ex.done = done; ex.ts = Date.now(); } else progData.unshift({ id: newCustId(), tgl: t, inet, ket, kat, done, ts: Date.now() });
+      saveProg(); zaTerapkan(inet, kat, done);
+    }
+    function progRemoveHari(inet) {
+      const t = dayKey(Date.now()), ex = progData.find(x => x.tgl === t && x.inet === inet);
+      if (ex) { tombAdd('progress', ex.id); progData = progData.filter(x => x !== ex); saveProg(); }
+    }
+    paintTg();
+
+    // =====================================================
+    // SINKRONISASI HP <-> WEB (Firebase Realtime Database, REST)
+    // =====================================================
+    function tombGet(name) { return loadJSON('zaklik_tomb_' + name, {}); }
+    function tombAdd(name, key) {
+      const t = tombGet(name); t[key] = Date.now();
+      localStorage.setItem('zaklik_tomb_' + name, JSON.stringify(t));
+    }
+    function bumpSettingsTs() { localStorage.setItem('zaklik_settings_ts', String(Date.now())); }
+
+    const ZA_SYNC = (() => {
+      const cfg = window.ZA_FIREBASE || {};
+      const dbBase = String(cfg.databaseURL || '').replace(/\/+$/, '');
+      const AUTH_KEY = 'zaklik_auth';
+      let auth = loadJSON(AUTH_KEY, null);
+      if (!auth || !auth.uid) auth = null;
+      const state = { status: 'off', msg: '', last: localStorage.getItem('zaklik_sync_last') || '' };
+      let timer = null, running = false, again = false;
+      let es = null, esBusy = false, dirty = false;
+      const DEV = Math.random().toString(36).slice(2); // penanda perangkat ini
+
+      const configured = () => !!(cfg.apiKey && dbBase);
+      const loggedIn = () => configured() && !!auth;
+      const sk = k => String(k).replace(/[.$#\[\]\/%]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+
+      const AUTH_ERR = {
+        EMAIL_NOT_FOUND: 'Email belum terdaftar di Firebase.',
+        INVALID_PASSWORD: 'Password salah.',
+        INVALID_LOGIN_CREDENTIALS: 'Email atau password salah.',
+        USER_DISABLED: 'Akun dinonaktifkan.',
+        TOO_MANY_ATTEMPTS_TRY_LATER: 'Terlalu banyak percobaan, coba lagi nanti.',
+        INVALID_EMAIL: 'Format email salah.',
+        OPERATION_NOT_ALLOWED: 'Login Email/Password belum diaktifkan di Firebase.'
+      };
+
+      function paint() {
+        const b = $('sync-btn');
+        if (b) b.className = 'sync-btn ' + (loggedIn() ? state.status : 'off');
+        if ($('sync-modal').classList.contains('show')) renderSyncModal();
+      }
+      function setState(status, msg) { state.status = status; state.msg = msg || ''; paint(); }
+
+      async function post(url, body, form) {
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' },
+          body: form ? body : JSON.stringify(body)
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          const code = String((j.error && j.error.message) || '').split(' ')[0];
+          const e = new Error(AUTH_ERR[code] || ('Gagal: ' + (code || r.status)));
+          e.code = code; throw e;
+        }
+        return j;
+      }
+
+      function saveAuth() { localStorage.setItem(AUTH_KEY, JSON.stringify(auth)); }
+
+      async function token(force) {
+        if (!auth) throw new Error('Belum login.');
+        if (!force && Date.now() < auth.exp - 60000) return auth.idToken;
+        try {
+          const j = await post(`https://securetoken.googleapis.com/v1/token?key=${cfg.apiKey}`,
+            'grant_type=refresh_token&refresh_token=' + encodeURIComponent(auth.refreshToken), true);
+          auth.idToken = j.id_token; auth.refreshToken = j.refresh_token;
+          auth.exp = Date.now() + (+j.expires_in || 3600) * 1000; saveAuth();
+        } catch (e) {
+          if (['TOKEN_EXPIRED', 'USER_NOT_FOUND', 'USER_DISABLED', 'INVALID_REFRESH_TOKEN'].includes(e.code)) logout(true);
+          throw e;
+        }
+        return auth.idToken;
+      }
+
+      async function db(method, path, body, retry = true) {
+        const t = await token();
+        const r = await fetch(`${dbBase}/users/${auth.uid}/${path}.json?auth=${encodeURIComponent(t)}`, {
+          method,
+          headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+          body: body !== undefined ? JSON.stringify(body) : undefined
+        });
+        if (r.status === 401 && retry) { await token(true); return db(method, path, body, false); }
+        if (r.status === 401 || r.status === 403) throw new Error('Akses ditolak. Periksa Rules Realtime Database.');
+        if (!r.ok) throw new Error('Server error ' + r.status);
+        if (method !== 'GET' && path !== 'rev') dirty = true;
+        return r.json();
+      }
+
+      // Gabungkan data lokal & server per item: ts terbaru menang, hapus = tombstone
+      async function syncCollection(name, keyOf, getArr, setArr, persist) {
+        const remote = (await db('GET', name)) || {};
+        const arr = getArr();
+        const tombs = tombGet(name);
+        const L = new Map(); arr.forEach(it => L.set(keyOf(it), it));
+        const R = new Map();
+        Object.values(remote).forEach(v => { if (v && typeof v === 'object') R.set(v.del ? v.k : keyOf(v), v); });
+        const keys = new Set([...L.keys(), ...Object.keys(tombs), ...R.keys()]);
+
+        const push = {}, decided = new Map(), fresh = [];
+        let changed = false;
+        keys.forEach(key => {
+          const li = L.get(key), lt = tombs[key], rv = R.get(key);
+          let ls = null;
+          if (li && (lt === undefined || (li.ts || 0) > lt)) ls = { ts: li.ts || 0, del: false };
+          else if (lt !== undefined) ls = { ts: lt, del: true };
+          const rs = rv ? { ts: rv.ts || 0, del: !!rv.del } : null;
+          const winL = ls && (!rs || ls.ts > rs.ts);
+
+          if (winL) {
+            if (!ls.del) { decided.set(key, li); if (lt !== undefined) delete tombs[key]; }
+            if (ls.del || ls.ts > 0) { // item bawaan (ts 0) tidak dikirim
+              if (!rs || rs.ts < ls.ts) push[sk(key)] = ls.del ? { del: 1, ts: ls.ts, k: key } : li;
+            }
+          } else if (rs) {
+            if (rs.del) {
+              if (li) changed = true;
+              tombs[key] = rs.ts;
+            } else if (li && ls && !ls.del && ls.ts === rs.ts) {
+              decided.set(key, li);
+            } else if (rs.ts > 0 || li) {
+              if (lt !== undefined) delete tombs[key];
+              if (li) { decided.set(key, rv); } else { fresh.push(rv); }
+              changed = true;
+            }
+          }
+        });
+
+        const out = [], seen = new Set();
+        arr.forEach(it => {
+          const k = keyOf(it);
+          if (seen.has(k)) return; seen.add(k);
+          if (decided.has(k)) out.push(decided.get(k));
+        });
+        fresh.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        setArr([...fresh, ...out]);
+        localStorage.setItem('zaklik_tomb_' + name, JSON.stringify(tombs));
+        persist();
+        if (Object.keys(push).length) await db('PATCH', name, push);
+        return changed;
+      }
+
+      // Foto: metadata (f1/f2) ikut koleksi dismantle; isi foto di node terpisah 'fotos'
+      async function syncPhotos() {
+        let ch = false, meta = false;
+        const fdel = loadJSON('zaklik_fdel', []);
+        if (Array.isArray(fdel) && fdel.length) {
+          for (const k of fdel) await db('DELETE', 'fotos/' + sk(k));
+          localStorage.setItem('zaklik_fdel', '[]');
+        }
+        for (const d of disData) for (const n of [1, 2]) {
+          const key = d.id + '_' + n, ver = d['f' + n] || 0, loc = await fotoGet(key);
+          if (loc && loc.up) {
+            await db('PUT', 'fotos/' + sk(key), { d: loc.d, v: loc.v });
+            await fotoPut(key, { d: loc.d, v: loc.v, up: false });
+            if (ver !== loc.v) { d['f' + n] = loc.v; d.ts = Date.now(); meta = true; }
+          } else if (ver > (loc ? loc.v : 0)) {
+            const r = await db('GET', 'fotos/' + sk(key));
+            if (r && r.d) { await fotoPut(key, { d: r.d, v: r.v, up: false }); ch = true; }
+          } else if (loc && ver < loc.v) { await fotoDel(key); ch = true; }
+        }
+        if (meta) { localStorage.setItem(DIS_KEY, JSON.stringify(disData)); schedule(); ch = true; }
+        return ch;
+      }
+
+      function dedupeCustomers() {
+        const best = new Map(); let dropped = false;
+        custData.forEach(c => {
+          const b = best.get(c.noLayanan);
+          if (!b || (c.ts || 0) > (b.ts || 0)) best.set(c.noLayanan, c);
+        });
+        const keep = custData.filter(c => best.get(c.noLayanan) === c);
+        custData.filter(c => best.get(c.noLayanan) !== c).forEach(c => { tombAdd('customers', c.id); dropped = true; });
+        if (dropped) { custData = keep; localStorage.setItem(CUST_KEY, JSON.stringify(custData)); }
+        return dropped;
+      }
+
+      async function syncSettings() {
+        const lts = +localStorage.getItem('zaklik_settings_ts') || 0;
+        const r = await db('GET', 'settings');
+        const rts = (r && r.ts) || 0;
+        if (r && rts > lts) {
+          tplOverrides = r.templates || {};
+          tplSettings = Object.assign({ petugas: 'Abdilah', kontrak: 'M100005694', salam: 'AUTO' }, r.tplSettings || {});
+          localStorage.setItem('zaklik_templates', JSON.stringify(tplOverrides));
+          localStorage.setItem('zaklik_tplsettings', JSON.stringify(tplSettings));
+          localStorage.setItem('zaklik_settings_ts', String(rts));
+          if (r.custTpl) { localStorage.setItem('zaklik_cust_tpl', r.custTpl); $('cust-tpl').value = r.custTpl; }
+          if (r.tg) { tgCfg = Object.assign(tgCfg, r.tg); localStorage.setItem(TG_KEY, JSON.stringify(tgCfg)); }
+          return true;
+        }
+        if (lts > rts) {
+          await db('PUT', 'settings', {
+            ts: lts, templates: tplOverrides, tplSettings,
+            custTpl: localStorage.getItem('zaklik_cust_tpl') || 'broadcast', tg: tgCfg
+          });
+        }
+        return false;
+      }
+
+      // data lama (sebelum fitur sync) diberi ts supaya ikut terkirim
+      function stampLegacy() {
+        custData.forEach(c => { if (!c.ts) c.ts = Date.now(); });
+        localStorage.setItem(CUST_KEY, JSON.stringify(custData));
+      }
+
+      async function syncNow(manual) {
+        if (!loggedIn()) return;
+        if (running) { again = true; return; }
+        running = true; setState('busy');
+        try {
+          stampLegacy();
+          const cust = () => syncCollection('customers', c => c.id, () => custData, a => { custData = a; },
+            () => localStorage.setItem(CUST_KEY, JSON.stringify(custData)));
+          let ch = await cust();
+          if (dedupeCustomers()) ch = (await cust()) || ch;
+          ch = (await syncCollection('dismantle', d => d.id, () => disData, a => { disData = a; },
+            () => localStorage.setItem(DIS_KEY, JSON.stringify(disData)))) || ch;
+          ch = (await syncCollection('progress', p => p.id, () => progData, a => { progData = a; },
+            () => localStorage.setItem(PROG_KEY, JSON.stringify(progData)))) || ch;
+          ch = (await syncPhotos()) || ch;
+          if (typeof zaSyncExtra === 'function') ch = (await zaSyncExtra(syncCollection, db, sk)) || ch;
+          ch = (await syncSettings()) || ch;
+          if (ch) { renderCust(); renderDis(); progRender(); generateWaPreview(); paintTg(); }
+          // beri tahu perangkat lain bahwa ada perubahan
+          if (dirty) { await db('PUT', 'rev', { by: DEV, ts: Date.now() }); dirty = false; }
+          state.last = new Date().toLocaleString('id-ID', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
+          localStorage.setItem('zaklik_sync_last', state.last);
+          setState('ok');
+          if (manual) showToast('Sinkron selesai ');
+        } catch (e) {
+          const msg = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'Tidak ada internet.' : (e.message === 'Failed to fetch' ? 'Tidak bisa terhubung ke server.' : e.message);
+          setState('err', msg);
+          if (manual) showToast('Sinkron gagal: ' + msg);
+        } finally {
+          running = false;
+          if (again) { again = false; schedule(); }
+        }
+      }
+
+      // Realtime: dengarkan node 'rev' saja (ringan, foto tidak ikut terunduh)
+      function unlisten() { if (es) { es.close(); es = null; } }
+      async function listen() {
+        if (es || esBusy || !loggedIn() || document.hidden) return;
+        esBusy = true;
+        try {
+          const t = await token();
+          if (!loggedIn()) return;
+          es = new EventSource(`${dbBase}/users/${auth.uid}/rev.json?auth=${encodeURIComponent(t)}`);
+          es.addEventListener('put', e => {
+            const v = (JSON.parse(e.data) || {}).data;
+            if (v && v.by !== DEV) syncNow();
+          });
+          es.addEventListener('auth_revoked', () => { unlisten(); token(true).then(listen).catch(() => {}); });
+          es.onerror = () => { if (es && es.readyState === 2) unlisten(); };
+        } catch (e) { /* dicoba lagi oleh timer */ }
+        finally { esBusy = false; }
+      }
+
+      function schedule() {
+        if (!loggedIn()) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => syncNow(), 2000);
+      }
+
+      async function login(email, password) {
+        const j = await post(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${cfg.apiKey}`,
+          { email, password, returnSecureToken: true });
+        auth = { uid: j.localId, email: j.email, refreshToken: j.refreshToken, idToken: j.idToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000 };
+        saveAuth();
+        setState('busy');
+        await syncNow(true);
+        listen();
+      }
+
+      function logout(silent) {
+        unlisten(); auth = null; localStorage.removeItem(AUTH_KEY);
+        setState('off');
+        if (!silent) showToast('Keluar. Data di perangkat ini tetap ada.');
+      }
+
+      function init() {
+        paint();
+        // pemicu otomatis dipasang selalu, juga bila login dilakukan setelah aplikasi terbuka
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) unlisten(); else { syncNow(); listen(); }
+        });
+        window.addEventListener('online', () => { unlisten(); syncNow(); listen(); });
+        setInterval(() => { if (!document.hidden) { syncNow(); listen(); } }, 45000);
+        if (loggedIn()) setTimeout(() => { syncNow(); listen(); }, 600);
+      }
+
+      return { configured, loggedIn, state, init, login, logout, syncNow, schedule,
+               email: () => (auth && auth.email) || '' };
+    })();
+
+    function openSyncModal() {
+      renderSyncModal();
+      $('sync-modal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSyncModal() {
+      $('sync-modal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    async function doSyncLogin() {
+      const email = $('sync-email').value.trim(), pass = $('sync-pass').value;
+      if (!email || !pass) { alert('Isi email dan password.'); return; }
+      try { await ZA_SYNC.login(email, pass); }
+      catch (e) { ZA_SYNC.state.msg = e.message; renderSyncModal(); showToast(e.message); }
+    }
+    function renderSyncModal() {
+      const S = ZA_SYNC, st = S.state, box = $('sync-body');
+      if (!S.configured()) {
+        box.innerHTML = '<p class="hint" style="font-size:13px;">Fitur sinkron belum diaktifkan. Isi <b>apiKey</b> dan <b>databaseURL</b> di file <b>www/firebase-config.js</b> (lihat PANDUAN-SYNC.md), lalu commit.</p>';
+        return;
+      }
+      if (!S.loggedIn()) {
+        box.innerHTML = `
+          <p class="hint" style="font-size:13px; margin-top:0;">Masuk dengan akun yang sama di HP dan desktop agar data pelanggan, catatan, dan template tersinkron.</p>
+          <div class="form-group"><label>Email</label><input type="email" id="sync-email" autocomplete="username" /></div>
+          <div class="form-group"><label>Password</label><input type="password" id="sync-pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')doSyncLogin()" /></div>
+          ${st.msg ? `<p class="hint" style="color:#DC2626; margin:0 0 10px;">${esc(st.msg)}</p>` : ''}
+          <button type="button" class="btn btn-primary" onclick="doSyncLogin()">Masuk &amp; Sinkron</button>`;
+        return;
+      }
+      const label = { ok: 'Tersinkron', busy: 'Menyinkron…', err: 'Gagal sinkron', off: '' }[st.status] || '';
+      box.innerHTML = `
+        <div class="sync-row"><span>Akun</span><b>${esc(S.email())}</b></div>
+        <div class="sync-row"><span>Status</span><b>${esc(label)}</b></div>
+        <div class="sync-row"><span>Terakhir</span><b>${esc(st.last || '-')}</b></div>
+        ${st.status === 'err' && st.msg ? `<p class="hint" style="color:#DC2626;">${esc(st.msg)}</p>` : ''}
+        <div class="btn-grid" style="margin-top:12px;">
+          <button type="button" class="btn btn-primary" onclick="ZA_SYNC.syncNow(true)">Sinkron Sekarang</button>
+          <button type="button" class="btn btn-outline" onclick="if(confirm('Keluar dari akun sinkron?')){ZA_SYNC.logout();}">Keluar</button>
+        </div>
+        <p class="hint">Sinkron berjalan otomatis setelah ada perubahan dan saat aplikasi dibuka. Tanpa internet, data tetap tersimpan di perangkat dan dikirim nanti.</p>`;
+    }
+
+    ZA_SYNC.init();
+
+    generateWaPreview();
+    generateLogicPreview();
+    renderNotes();
+  </script>
+  <script src="laporan.js"></script>
+</body>
+</html>
